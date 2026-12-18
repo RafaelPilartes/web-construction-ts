@@ -24,6 +24,7 @@ export interface SiteCopy {
     navLabel: string
     nav: { build: string; showcase: string; services: string; quote: string }
     skipToContent: string
+    cta: string
   }
   intro: {
     eyebrow: string
@@ -60,6 +61,7 @@ export interface SiteCopy {
   works: SectionHeading & {
     badge: string
     note: string
+    coverAlt: string
     items: (TitledText & { alt: string })[]
   }
   materials: SectionHeading & { items: (TitledText & { id: 'cal' | 'laterite' | 'madeira' | 'betao' })[] }

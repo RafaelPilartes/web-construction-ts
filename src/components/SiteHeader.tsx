@@ -45,8 +45,8 @@ export function SiteHeader({ copy, locale, onLocaleChange, activePhaseIndex, sho
           <ul className="flex items-center gap-1 text-sm">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="press-feedback inline-flex min-h-9 items-center rounded-full px-3.5 text-grafite-soft hover-fine:bg-grafite/[0.06] hover-fine:text-grafite">
-                  {link.label}
+                <a href={link.href} className="link-underline inline-flex min-h-9 items-center px-3 text-grafite-soft hover-fine:text-grafite">
+                  <span>{link.label}</span>
                 </a>
               </li>
             ))}
@@ -59,6 +59,15 @@ export function SiteHeader({ copy, locale, onLocaleChange, activePhaseIndex, sho
           >
             {pad(activePhaseIndex + 1)} / {pad(PHASE_COUNT)}
           </span>
+          <a
+            href="#quote"
+            className="press-feedback cta-arrow hidden min-h-10 items-center gap-2 rounded-full bg-grafite px-4 text-sm font-medium text-cal hover-fine:bg-laterite md:inline-flex"
+          >
+            {copy.header.cta}
+            <svg viewBox="0 0 20 20" className="cta-arrow-icon size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 10h11M11 6l4 4-4 4" />
+            </svg>
+          </a>
           <LanguageSwitch locale={locale} label={copy.header.languageLabel} onChange={onLocaleChange} />
         </div>
       </header>

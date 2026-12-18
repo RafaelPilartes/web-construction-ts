@@ -141,18 +141,10 @@ html.lenis body {
   }
 }
 
+/* Material samples: a band of light sweeps across on hover (the lean comes from .tilt-card). */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .swatch .swatch-face {
-    transition:
-      transform 220ms var(--ease-out-quint),
-      box-shadow 220ms var(--ease-out-quint);
-  }
   .swatch .swatch-face::after {
     transition: transform 600ms var(--ease-out-quint);
-  }
-  .swatch:hover .swatch-face {
-    transform: translateY(-6px) rotate(-1deg);
-    box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.6);
   }
   .swatch:hover .swatch-face::after {
     transform: translateX(70%);
@@ -204,5 +196,84 @@ html.lenis body {
   [data-reveal='group'][data-visible] .process-step {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ── Section themes: the content wrapper's colours are tweened by useContentMotion ── */
+.content-themed {
+  --theme-bg: #f3eee6;
+  --theme-ink: #1f1e1b;
+  --theme-soft: #4a4741;
+  --theme-line: rgba(31, 30, 27, 0.15);
+  --theme-accent: #b4532a;
+  --theme-panel: rgba(227, 211, 188, 0.45);
+  --theme-cta: #b4532a;
+  --theme-cta-ink: #f3eee6;
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+}
+
+@layer components {
+  /* Links: an underline that grows from the left and leaves to the right. */
+  .link-underline > span {
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0% 1px;
+    padding-bottom: 2px;
+    transition:
+      background-size 260ms var(--ease-out-quint),
+      color 160ms var(--ease-out-quint);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover > span {
+      background-position: 0% 100%;
+      background-size: 100% 1px;
+    }
+  }
+
+  /* Buttons with an arrow: the arrow steps forward on hover. */
+  .cta-arrow-icon {
+    transition: transform 200ms var(--ease-out-quint);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cta-arrow:hover .cta-arrow-icon {
+      transform: translateX(3px);
+    }
+  }
+
+  /* Cards with depth: they lean towards the pointer and a soft glare follows it (useTiltCards). */
+  .tilt-card {
+    perspective: 900px;
+  }
+  .tilt-card-surface {
+    position: relative;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transform-style: preserve-3d;
+    transition:
+      transform 500ms var(--ease-out-quint),
+      box-shadow 500ms var(--ease-out-quint);
+  }
+  .tilt-card[data-tilting] .tilt-card-surface {
+    transition-duration: 120ms;
+    box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.55);
+  }
+  .tilt-card-glare {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.28), transparent 55%);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-quint);
+    mix-blend-mode: soft-light;
+  }
+  .tilt-card[data-tilting] .tilt-card-glare {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card-surface,
+  .link-underline > span,
+  .cta-arrow-icon {
+    transition: none;
   }
 }

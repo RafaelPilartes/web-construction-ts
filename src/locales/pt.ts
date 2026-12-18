@@ -11,6 +11,7 @@ export const pt: SiteCopy = {
     navLabel: 'Secções',
     nav: { build: 'A obra', showcase: 'A tua casa', services: 'Serviços', quote: 'Orçamento' },
     skipToContent: 'Saltar a animação e ir para os serviços',
+    cta: 'Pedir orçamento',
   },
   intro: {
     eyebrow: 'Soleira · construção de moradias',
@@ -122,6 +123,7 @@ export const pt: SiteCopy = {
     intro: 'Ainda não há obras para mostrar: a Soleira é uma marca fictícia. Estas imagens saem da maquete 3D desta página, com outros acabamentos, outra luz e outros ângulos.',
     badge: 'Conceito',
     note: 'Imagens geradas a partir da maquete. Não são obras reais.',
+    coverAlt: 'A moradia acabada da maquete, com jardim, piscina e muro, à luz do fim da tarde.',
     items: [
       {
         title: 'Moradia em laterite',

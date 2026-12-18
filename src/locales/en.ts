@@ -11,6 +11,7 @@ export const en: SiteCopy = {
     navLabel: 'Sections',
     nav: { build: 'The build', showcase: 'Your home', services: 'Services', quote: 'Quote' },
     skipToContent: 'Skip the animation and go to services',
+    cta: 'Get a quote',
   },
   intro: {
     eyebrow: 'Soleira · house builders',
@@ -122,6 +123,7 @@ export const en: SiteCopy = {
     intro: 'There are no projects to show yet: Soleira is a fictional brand. These images come from this page’s 3D model, with other finishes, light and angles.',
     badge: 'Concept',
     note: 'Images rendered from the model. These are not real buildings.',
+    coverAlt: 'The finished house from the model, with garden, pool and boundary wall, in the late-afternoon light.',
     items: [
       {
         title: 'Laterite house',
