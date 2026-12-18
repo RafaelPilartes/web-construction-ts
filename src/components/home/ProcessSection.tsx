@@ -56,7 +56,7 @@ export function ProcessSection({ coverAlt }: { coverAlt: string }) {
   }, [reducedMotion])
 
   return (
-    <section data-theme="areia" aria-labelledby="process-title" className="px-5 py-20 md:px-10 md:py-32">
+    <section data-theme="areia" aria-labelledby="process-title" className="px-5 pb-12 pt-16 md:px-10 md:pb-16 md:pt-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <SectionHeading id="process-title" copy={text} />
@@ -74,7 +74,7 @@ export function ProcessSection({ coverAlt }: { coverAlt: string }) {
           </div>
         </div>
 
-        <ol ref={list} className="process-track relative mt-16 grid gap-16 md:mt-24 md:gap-24" style={{ '--progress': 0 } as React.CSSProperties}>
+        <ol ref={list} className="process-track relative mt-14 grid gap-14 md:mt-20 md:gap-20" style={{ '--progress': 0 } as React.CSSProperties}>
           {/* The setting-out line, its filled part, and the doorway marker riding the tip. */}
           <span aria-hidden="true" className="absolute bottom-0 left-[1.375rem] top-0 w-px bg-(--theme-line) md:left-1/2" />
           <span aria-hidden="true" className="process-fill absolute bottom-0 left-[1.375rem] top-0 w-[3px] -translate-x-px origin-top bg-laterite md:left-1/2" />

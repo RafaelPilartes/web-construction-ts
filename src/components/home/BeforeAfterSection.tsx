@@ -47,7 +47,7 @@ export function BeforeAfterSection() {
   }
 
   return (
-    <section data-theme="cal" aria-labelledby="before-after-title" className="px-5 py-20 md:px-10 md:py-28">
+    <section data-theme="cal" aria-labelledby="before-after-title" className="px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading id="before-after-title" copy={text} />

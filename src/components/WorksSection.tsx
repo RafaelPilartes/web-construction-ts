@@ -90,7 +90,7 @@ export function WorksSection({ coverAlt, animated }: WorksSectionProps) {
   return (
     <section data-theme="grafite" data-flip-target aria-labelledby="works-title" className="relative h-svh overflow-hidden">
       <div data-strip-track className="flex h-full w-max items-center gap-6 px-5 pt-16 md:gap-10 md:px-10">
-        <div className="flex w-[86vw] shrink-0 flex-col justify-center gap-8 md:w-[min(62vw,860px)]">
+        <div className="flex w-[86vw] shrink-0 flex-col justify-start gap-8 self-stretch pt-12 md:w-[min(62vw,860px)] md:pt-16">
           <SectionHeading id="works-title" copy={text} />
           <figure className="relative w-full max-w-[34rem]">
             <img

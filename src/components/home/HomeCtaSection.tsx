@@ -11,7 +11,7 @@ export function HomeCtaSection() {
   const { copy } = useLocale()
   const text = copy.pages.home.cta
   return (
-    <section id="quote" data-theme="laterite" aria-labelledby="quote-title" className="scroll-mt-20 px-5 py-20 md:px-10 md:py-32">
+    <section id="quote" data-theme="laterite" aria-labelledby="quote-title" className="scroll-mt-20 px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
         <SectionHeading id="quote-title" copy={text} />
         <div data-reveal className="grid gap-3">

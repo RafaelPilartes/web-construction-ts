@@ -15,7 +15,7 @@ export function NumbersSection() {
   const t = useLocalized()
   const text = copy.pages.home
   return (
-    <section data-theme="grafite" aria-labelledby="numbers-title" className="overflow-hidden py-20 md:py-32">
+    <section data-theme="grafite" aria-labelledby="numbers-title" className="overflow-hidden py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-10 xl:px-0">
         <SectionHeading id="numbers-title" copy={text.numbers} />
         <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
@@ -30,7 +30,7 @@ export function NumbersSection() {
         </dl>
       </div>
 
-      <div className="mt-24 md:mt-32">
+      <div className="mt-16 md:mt-24">
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5 md:px-10 xl:px-0">
           <div>
             <p data-reveal className="font-mono text-xs uppercase tracking-[0.14em] text-(--theme-accent)">
