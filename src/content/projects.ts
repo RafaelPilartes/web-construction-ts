@@ -13,6 +13,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'casa-das-palmeiras',
     demo: true,
+    tone: { bg: '#e7e0d1', ink: 'dark' },
     title: l('Casa das Palmeiras', 'Palm Tree House'),
     category: 'moradias-e-edificios',
     province: 'luanda',
@@ -54,6 +55,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'residencial-kilamba-norte',
     demo: true,
+    tone: { bg: '#2b3946', ink: 'light' },
     title: l('Residencial Kilamba Norte', 'Kilamba Norte Residences'),
     category: 'moradias-e-edificios',
     province: 'luanda',
@@ -95,6 +97,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'reabilitacao-estrada-lubango',
     demo: true,
+    tone: { bg: '#26272a', ink: 'light' },
     title: l('Reabilitação da estrada Lubango–Chibia', 'Lubango–Chibia road rebuild'),
     category: 'estradas-e-pavimentacao',
     province: 'huila',
@@ -136,6 +139,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'avenidas-do-lobito',
     demo: true,
+    tone: { bg: '#3b3f3a', ink: 'light' },
     title: l('Avenidas do Lobito', 'Lobito avenues'),
     category: 'estradas-e-pavimentacao',
     province: 'benguela',
@@ -176,6 +180,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'furos-do-cunene',
     demo: true,
+    tone: { bg: '#b06a35', ink: 'light' },
     title: l('Furos do Cunene', 'Cunene boreholes'),
     category: 'agua-e-saneamento',
     province: 'cunene',
@@ -208,6 +213,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'saneamento-do-huambo',
     demo: true,
+    tone: { bg: '#cdb894', ink: 'dark' },
     title: l('Rede de esgotos do Huambo', 'Huambo sewer network'),
     category: 'agua-e-saneamento',
     province: 'huambo',
@@ -242,6 +248,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'escola-primaria-do-cuito',
     demo: true,
+    tone: { bg: '#9c4527', ink: 'light' },
     title: l('Escola primária do Cuíto', 'Cuíto primary school'),
     category: 'obras-publicas',
     province: 'bie',
@@ -273,6 +280,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'centro-comunitario-de-malanje',
     demo: true,
+    tone: { bg: '#d8c39d', ink: 'dark' },
     title: l('Centro comunitário de Malanje', 'Malanje community centre'),
     category: 'obras-publicas',
     province: 'malanje',
@@ -303,6 +311,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'mercado-municipal-do-sumbe',
     demo: true,
+    tone: { bg: '#5d4a3c', ink: 'light' },
     title: l('Mercado municipal do Sumbe', 'Sumbe municipal market'),
     category: 'obras-publicas',
     province: 'cuanza-sul',
@@ -333,6 +342,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'apartamento-no-alvalade',
     demo: true,
+    tone: { bg: '#ece6dc', ink: 'dark' },
     title: l('Apartamento no Alvalade', 'Alvalade flat'),
     category: 'remodelacoes',
     province: 'luanda',
@@ -369,6 +379,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'fiscalizacao-torre-de-cabinda',
     demo: true,
+    tone: { bg: '#a8a399', ink: 'dark' },
     title: l('Fiscalização da torre de escritórios de Cabinda', 'Cabinda office tower supervision'),
     category: 'fiscalizacao',
     province: 'cabinda',
@@ -402,6 +413,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'condominio-baia-azul',
     demo: true,
+    tone: { bg: '#1f3550', ink: 'light' },
     title: l('Condomínio Baía Azul', 'Baía Azul estate'),
     category: 'moradias-e-edificios',
     province: 'benguela',
@@ -433,6 +445,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'estrada-rural-do-uige',
     demo: true,
+    tone: { bg: '#33402f', ink: 'light' },
     title: l('Estrada rural do Uíge', 'Uíge rural road'),
     category: 'estradas-e-pavimentacao',
     province: 'uige',

@@ -15,6 +15,12 @@ export interface BeforeAfter {
   afterLabel: Localized
 }
 
+/** The colour a work brings to the showroom: its ground and whether text on it is light or dark. */
+export interface ProjectTone {
+  bg: string
+  ink: 'light' | 'dark'
+}
+
 export interface Project extends DemoFlag {
   slug: string
   title: Localized
@@ -32,6 +38,8 @@ export interface Project extends DemoFlag {
   cover: Photo
   gallery: Photo[]
   beforeAfter?: BeforeAfter
-  /** Shown in the sideways strip on the home page. */
+  /** Ground colour in the showroom, taken from the work's own palette (asphalt, laterite, lime…). */
+  tone: ProjectTone
+  /** Shown in the sideways strip on the home page and the showroom on the works page. */
   featured?: boolean
 }
