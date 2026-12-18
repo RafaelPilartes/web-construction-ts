@@ -2,6 +2,13 @@
   "name": "web-construction-ts",
   "private": true,
   "version": "0.0.0",
+  "description": "Concept site for a fictional Angolan builder: scroll builds a 3D house, then a full company site.",
+  "license": "MIT",
+  "homepage": "https://soleira-rafaelpilartes.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RafaelPilartes/web-construction-ts.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
