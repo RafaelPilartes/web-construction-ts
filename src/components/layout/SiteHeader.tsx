@@ -11,6 +11,7 @@ import { setScrollPaused } from '../../services/smoothScrollService'
 import { BrandLogo } from '../BrandLogo'
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from '../icons'
 import { LanguageSwitch } from '../LanguageSwitch'
+import { RollLabel } from '../ui/RollLabel'
 import { TransitionLink } from '../TransitionLink'
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -41,6 +42,41 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
     { href: ROUTES.careers, label: nav.careers },
     { href: ROUTES.contact, label: nav.contact },
   ]
+
+  // Over a dark ground (graphite or laterite sections, a dark showroom, the footer) the bar turns dark too.
+  // What lies under the bar is read on every scroll frame; the home page's build stops always count as light.
+  const [tone, setTone] = useState<'light' | 'dark'>('light')
+  useEffect(() => {
+    let frame = 0
+    const read = () => {
+      frame = 0
+      const y = 34
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, y)
+        .find((element) => !element.closest('.site-header, #site-menu, [aria-busy]'))
+      const ground = under?.closest<HTMLElement>('[data-header-tone], .theme-grafite, .theme-laterite, footer, [data-theme]')
+      let next: 'light' | 'dark' = 'light'
+      if (ground?.dataset.headerTone) next = ground.dataset.headerTone === 'dark' ? 'dark' : 'light'
+      else if (ground?.matches('.theme-grafite, .theme-laterite, footer')) next = 'dark'
+      else if (ground?.dataset.theme === 'grafite' || ground?.dataset.theme === 'laterite') next = 'dark'
+      setTone(next)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read)
+    }
+    read()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    // The showroom changes tone without scrolling: watch attribute changes too.
+    const observer = new MutationObserver(onScroll)
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-header-tone'] })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      observer.disconnect()
+    }
+  }, [pathname])
 
   // Close the menu whenever the page changes (back/forward included).
   const [menuPath, setMenuPath] = useState(pathname)
@@ -88,13 +124,14 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
         {isHome ? copy.header.skipToContent : nav.skipToContent}
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-5 transition-[background-color,padding,box-shadow] duration-300 ease-[var(--ease-out-quint)] md:px-10 ${
+        data-tone={solid && !menuOpen ? tone : 'light'}
+        className={`site-header fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-5 md:px-10 ${
           solid
             ? 'bg-cal/92 py-3 shadow-[0_1px_0_rgba(31,30,27,0.08)] backdrop-blur-md md:py-3.5'
             : 'bg-gradient-to-b from-cal/85 via-cal/45 to-transparent pb-8 pt-4 md:pb-10 md:pt-6'
         }`}
       >
-        <TransitionLink to={ROUTES.home} aria-label={copy.header.homeLabel} className="rounded-sm text-grafite">
+        <TransitionLink to={ROUTES.home} aria-label={copy.header.homeLabel} className="header-ink rounded-sm text-grafite">
           <BrandLogo />
         </TransitionLink>
         <nav aria-label={nav.label} className="hidden xl:block">
@@ -106,7 +143,7 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
                   <TransitionLink
                     to={link.href}
                     aria-current={current ? 'page' : undefined}
-                    className={`link-underline inline-flex min-h-9 items-center px-2.5 ${current ? 'is-current text-grafite' : 'text-grafite-soft hover-fine:text-grafite'}`}
+                    className={`link-underline inline-flex min-h-9 items-center px-2.5 ${current ? 'is-current header-ink text-grafite' : 'header-soft text-grafite-soft hover-fine:text-grafite'}`}
                   >
                     <span>{link.label}</span>
                   </TransitionLink>
@@ -118,7 +155,7 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
         <div className="flex items-center gap-2.5 md:gap-3">
           {isHome && !menuOpen && (
             <span
-              className={`font-mono text-xs tabular-nums text-grafite-soft transition-opacity duration-200 md:hidden ${state.showProgress ? 'opacity-100' : 'opacity-0'}`}
+              className={`header-soft font-mono text-xs tabular-nums text-grafite-soft transition-opacity duration-200 md:hidden ${state.showProgress ? 'opacity-100' : 'opacity-0'}`}
               aria-hidden="true"
             >
               {pad(state.activePhaseIndex + 1)} / {pad(PHASE_COUNT)}
@@ -126,9 +163,9 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
           )}
           <TransitionLink
             to={contactFormRoute()}
-            className="press-feedback cta-arrow hidden min-h-10 items-center gap-2 rounded-full bg-grafite px-4 text-sm font-medium text-cal hover-fine:bg-laterite md:inline-flex"
+            className="header-cta roll-host press-feedback cta-arrow hidden min-h-10 items-center gap-2 rounded-full bg-grafite px-4 text-sm font-medium text-cal md:inline-flex"
           >
-            {nav.quote}
+            <RollLabel>{nav.quote}</RollLabel>
             <ArrowIcon className="cta-arrow-icon size-4" />
           </TransitionLink>
           <LanguageSwitch locale={locale} label={copy.header.languageLabel} onChange={setLocale} />
@@ -139,7 +176,7 @@ export function SiteHeader({ state, isHome }: { state: HeaderState; isHome: bool
             aria-controls="site-menu"
             aria-label={menuOpen ? nav.close : nav.menu}
             onClick={() => setMenuOpen((open) => !open)}
-            className="press-feedback grid size-10 place-items-center rounded-full border border-grafite/15 bg-cal/70 text-grafite backdrop-blur-sm xl:hidden"
+            className="header-chip press-feedback grid size-10 place-items-center rounded-full border border-grafite/15 bg-cal/70 text-grafite backdrop-blur-sm xl:hidden"
           >
             <span aria-hidden="true" className="relative block h-3 w-4">
               <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-200 ${menuOpen ? 'top-[5px] rotate-45' : 'top-0'}`} />
