@@ -26,3 +26,46 @@ No third-party 3D assets. The house, furniture, trees, palms, street and neighbo
 ## Images
 
 The still images in `public/stills/` and the concept images in `public/works/` are renders of this project’s own scene. The environment map for reflections is three.js’s `RoomEnvironment` (MIT), generated at runtime.
+
+## Photographs (`public/photos/`)
+
+Free photos under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed). Each one was downloaded through the Unsplash API (so the download is counted) and given the same warm, matte grade by `scripts/process-photos.mjs` (`npm run photos`). The people, places and works they show have nothing to do with Soleira: in the site they illustrate fictional projects. The founder portrait is a placeholder, to be swapped for a real photo (`public/photos/founder-*.webp`).
+
+| File | Photographer | Source |
+|---|---|---|
+| `founder` | [Dotun S.](https://unsplash.com/@thesaged) | https://unsplash.com/photos/_4X8tCh1uZY |
+| `house-palms` | [Zac Cain](https://unsplash.com/@zaccain) | https://unsplash.com/photos/4ETshgrhbJw |
+| `slab-sand` | [Glenov Brankovic](https://unsplash.com/@glenovbrankovic) | https://unsplash.com/photos/k3Xa8xH2TPY |
+| `roof-workers` | [David Geneugelijk](https://unsplash.com/@davidgeneugelijk) | https://unsplash.com/photos/d4j5hns6sj8 |
+| `apartments-colour` | [Brandon Griggs](https://unsplash.com/@paralitik) | https://unsplash.com/photos/wR11KBaB86U |
+| `tower-crane` | [Billy Freeman](https://unsplash.com/@billyfreeman) | https://unsplash.com/photos/V38rMuljw2Y |
+| `rebar-deck` | [Toni Reed](https://unsplash.com/@trfotos) | https://unsplash.com/photos/dSjrv4w1g1Q |
+| `road-new` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/-KAoVUNv9W0 |
+| `road-dirt-plain` | [Carolin Thiergart](https://unsplash.com/@carolinthiergart) | https://unsplash.com/photos/2S-QkjvjfvU |
+| `road-paver` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/6mxkt0llgQQ |
+| `road-lanes` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/WRbr71MxE-c |
+| `street-crew` | [Ray Donnelly](https://unsplash.com/@raydonpix) | https://unsplash.com/photos/_iBS7wyPLKE |
+| `street-roller` | [Michael Evans](https://unsplash.com/@michaeevansphotography) | https://unsplash.com/photos/_P-hKe5H_o4 |
+| `street-paving` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/4DmYfVEpOXo |
+| `street-dirt` | [Melissa Askew](https://unsplash.com/@melissaaskew) | https://unsplash.com/photos/1D6d4KiNTmg |
+| `borehole-rig` | [Richard Nyoni](https://unsplash.com/@richard_nyoni) | https://unsplash.com/photos/S85c-8-Iyhk |
+| `handpump` | [Andrew Itaga](https://unsplash.com/@and73w) | https://unsplash.com/photos/e0N0tpl26EU |
+| `road-dirt-green` | [Alfred Quartey](https://unsplash.com/@aquartey_) | https://unsplash.com/photos/b0XNErgo9OY |
+| `pipes-trench` | [Roman Pentin](https://unsplash.com/@romanenko29061983) | https://unsplash.com/photos/T5QT2bmiD4E |
+| `pipe-welding` | [Selim Arda Eryilmaz](https://unsplash.com/@selimarda6006) | https://unsplash.com/photos/XYeCKHcZNz8 |
+| `pipe-ladder` | [Selim Arda Eryilmaz](https://unsplash.com/@selimarda6006) | https://unsplash.com/photos/Grg6bwZuBMs |
+| `concrete-pour` | [Hammilton Ojijo](https://unsplash.com/@ojijohammilton) | https://unsplash.com/photos/8eEkLj8HU_I |
+| `site-team` | [Adhitya Sibikumar](https://unsplash.com/@adhitya_2505) | https://unsplash.com/photos/9j0HxsTPBlk |
+| `earth-dome` | [E. Diop](https://unsplash.com/@ediop) | https://unsplash.com/photos/wdFwHVkEwy8 |
+| `room-before` | [Steffen Lemmerzahl](https://unsplash.com/@steffen_l) | https://unsplash.com/photos/rc3kAwtUkyA |
+| `room-works` | [Brett Jordan](https://unsplash.com/@brett_jordan) | https://unsplash.com/photos/KIhrwteNAWg |
+| `wall-crack` | [Brina Blum](https://unsplash.com/@brina_blum) | https://unsplash.com/photos/uWoS2-7t1k4 |
+| `inspection` | [Glenov Brankovic](https://unsplash.com/@glenovbrankovic) | https://unsplash.com/photos/qpdoTHwqkVc |
+| `engineer-plans` | [Wesley Pacífico](https://unsplash.com/@wpacifico) | https://unsplash.com/photos/MThcHX1xBAs |
+| `safety-vests` | [Eric Stoynov](https://unsplash.com/@ericstoynov) | https://unsplash.com/photos/EuYrxc_Amkc |
+| `market-site` | [Jan Huber](https://unsplash.com/@jan_huber) | https://unsplash.com/photos/kO8f82u73Es |
+| `foundation-pit` | [Fons Heijnsbroek](https://unsplash.com/@fonsheijnsbroek_amsterdam_photos) | https://unsplash.com/photos/4xLxkDeiJC0 |
+| `villa-white` | [Mark Owen Wilkinson Hughes](https://unsplash.com/@markowihu) | https://unsplash.com/photos/EPbQ9ghtQks |
+| `villas-tree` | [Lukas Tennie](https://unsplash.com/@luk10) | https://unsplash.com/photos/d6DtdiBxBVc |
+| `road-truck-curve` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/wVb74uyGWlk |
+| `road-seal` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/0HtMQTjbCdw |
