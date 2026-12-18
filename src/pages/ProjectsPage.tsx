@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router'
+import { WorksShowroom } from '../components/projects/WorksShowroom'
 import { AngolaMap } from '../components/ui/AngolaMap'
 import { CtaBand } from '../components/ui/CtaBand'
 import { PageHero } from '../components/ui/PageHero'
@@ -77,6 +78,8 @@ export function ProjectsPage() {
           </div>
         }
       />
+
+      <WorksShowroom />
 
       {/* Filters stay under the header while the grid scrolls. */}
       <div className="sticky top-[60px] z-20 border-y border-(--theme-line) bg-(--theme-bg)/94 px-5 backdrop-blur-md md:top-[68px] md:px-10">
