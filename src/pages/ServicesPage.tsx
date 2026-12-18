@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { photo } from '../content/helpers'
 import { ArrowIcon, CheckIcon } from '../components/icons'
 import { TransitionLink } from '../components/TransitionLink'
 import { CornerTab } from '../components/ui/CornerTab'
@@ -9,7 +8,7 @@ import { Kicker } from '../components/ui/Kicker'
 import { PageHero } from '../components/ui/PageHero'
 import { Photo } from '../components/ui/Photo'
 import { ServiceIcon } from '../components/ui/ServiceIcon'
-import { COMPANY, FAQ, PROJECTS, SERVICES } from '../content'
+import { COMPANY, FAQ, PAGE_PHOTOS, PROJECTS, SERVICES } from '../content'
 import { serviceRoute } from '../constants/routes.constant'
 import { useLocale } from '../hooks/useLocale'
 import { useLocalized } from '../hooks/useLocalized'
@@ -18,7 +17,6 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { revealDelay } from '../services/revealStyle'
 
 const pad = (value: number) => String(value).padStart(2, '0')
-const HERO_PHOTO = photo('site-team', 'Equipa de capacete e colete à entrada de um edifício em obra.', 'Crew in helmets and vests at the entrance of a building under construction.')
 
 export function ServicesPage() {
   const { copy } = useLocale()
@@ -37,7 +35,7 @@ export function ServicesPage() {
         intro={text.intro}
         aside={
           <div className="relative overflow-hidden rounded-[2rem]">
-            <Photo photo={HERO_PHOTO} sizes="(min-width: 1024px) 40vw, 100vw" priority className="aspect-[5/4] w-full object-cover" />
+            <Photo photo={PAGE_PHOTOS.services} sizes="(min-width: 1024px) 40vw, 100vw" priority className="aspect-[5/4] w-full object-cover" />
             <CornerTab position="bottom-right" className="[--tab-r:1.4rem]">
               <div className="flex items-center gap-4 rounded-[1.2rem] bg-(--theme-panel) px-5 py-4">
                 <p className="font-display text-[2.4rem] leading-none text-(--theme-ink)">{delivered.value}</p>
