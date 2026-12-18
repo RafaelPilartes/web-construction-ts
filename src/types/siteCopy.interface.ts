@@ -36,6 +36,7 @@ export interface SiteCopy {
   }
   scene: {
     loading: string
+    progress: string
   }
   showcase: SectionHeading & {
     hint: string

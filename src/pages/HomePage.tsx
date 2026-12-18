@@ -18,7 +18,7 @@ export function HomePage() {
 
   return (
     <>
-      <IntroOverlay enabled={animated} label="Soleira" onDone={viewModel.finishIntro} />
+      <IntroOverlay enabled={animated} loadingLabel={copy.scene.loading} progressLabel={copy.scene.progress} onDone={viewModel.finishIntro} />
       <SiteHeader
         copy={copy}
         locale={viewModel.locale}

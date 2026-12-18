@@ -60,6 +60,7 @@ export const en: SiteCopy = {
   },
   scene: {
     loading: 'Setting up the model…',
+    progress: '3D model loading',
   },
   showcase: {
     kicker: 'Interactive model',

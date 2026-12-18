@@ -60,6 +60,7 @@ export const pt: SiteCopy = {
   },
   scene: {
     loading: 'A preparar a maquete…',
+    progress: 'Carregamento da maquete 3D',
   },
   showcase: {
     kicker: 'Maquete interativa',

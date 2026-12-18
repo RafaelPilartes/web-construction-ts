@@ -7,6 +7,23 @@
     <meta name="theme-color" content="#f3eee6" />
     <meta name="description" content="Soleira, construtora fictícia: da marcação do terreno à sala acabada, fase a fase." />
     <title>Soleira · Construção, fase a fase</title>
+    <!-- First visit of the session: start on the opening screen's dark ground, so there is no light flash before it mounts. -->
+    <script>
+      try {
+        if (
+          sessionStorage.getItem('soleira.intro.seen') !== '1' &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          !/[?&]capture=/.test(location.search)
+        )
+          document.documentElement.dataset.intro = 'pending'
+      } catch {}
+    </script>
+    <style>
+      html[data-intro='pending'],
+      html[data-intro='pending'] body {
+        background: #1b1b19;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
