@@ -24,3 +24,6 @@ export const showcaseStillPath = (layout: SceneLayout, { facade, night, exploded
 /** Concept images for the example projects, rendered from the scene. */
 export const workImagePath = (number: number): string => `/works/work-${number}.jpg`
 export const WORK_IMAGE_SIZE = { width: 1200, height: 900 }
+
+/** The finished house. Small in the process section; GSAP Flip carries it into the works strip as the cover. */
+export const HOUSE_COVER_SRC = stillPath('desktop', 5)
