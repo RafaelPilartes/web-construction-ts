@@ -5,8 +5,10 @@ import { useLenisScroll } from '../hooks/useLenisScroll'
 import { useLocale } from '../hooks/useLocale'
 import { usePhaseTextReveal } from '../hooks/usePhaseTextReveal'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useRevealOnce } from '../hooks/useRevealOnce'
 import { useSceneLayout } from '../hooks/useSceneLayout'
 import { useSceneScrollDriver } from '../hooks/useSceneScrollDriver'
+import { useShowcaseScroll } from '../hooks/useShowcaseScroll'
 import { detectDeviceTier } from '../services/deviceTierService'
 import { scrollToElement } from '../services/smoothScrollService'
 import { isWebGLAvailable } from '../services/webglSupportService'
@@ -23,10 +25,14 @@ export const useHomeViewModel = () => {
   const animated = webglAvailable && !reducedMotion
 
   const phasesRef = useRef<HTMLDivElement>(null)
+  const showcaseRef = useRef<HTMLElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   useLenisScroll(animated)
   useSceneScrollDriver(phasesRef, animated)
   usePhaseTextReveal(phasesRef, animated)
-  const activePhaseIndex = useActivePhase(phasesRef)
+  const { activeIndex: activePhaseIndex, inPhases } = useActivePhase(phasesRef)
+  const { sceneActive } = useShowcaseScroll(showcaseRef, animated)
+  useRevealOnce(contentRef)
 
   const phases = useMemo<PhaseViewModel[]>(
     () => PHASE_IDS.map((id, index) => ({ id, index, number: index + 1, copy: copy.phases[id] })),
@@ -47,7 +53,11 @@ export const useHomeViewModel = () => {
     animated,
     phases,
     phasesRef,
+    showcaseRef,
+    contentRef,
     activePhaseIndex,
+    inPhases,
+    sceneActive,
     selectPhase,
   }
 }

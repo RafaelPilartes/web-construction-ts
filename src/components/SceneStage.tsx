@@ -14,11 +14,12 @@ interface SceneStageProps {
   showPoster?: boolean
   showScrim?: boolean
   centered?: boolean
+  active?: boolean
   onReady?: () => void
 }
 
 /** Fixed full-screen stage behind the text. Shows a still of the first stop until the 3D scene has drawn. */
-export function SceneStage({ layout, tier, posterAlt, loadingLabel, showPoster = true, showScrim = true, centered = false, onReady }: SceneStageProps) {
+export function SceneStage({ layout, tier, posterAlt, loadingLabel, showPoster = true, showScrim = true, centered = false, active = true, onReady }: SceneStageProps) {
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -42,13 +43,13 @@ export function SceneStage({ layout, tier, posterAlt, loadingLabel, showPoster =
       <SceneErrorBoundary fallback={null} onError={() => setFailed(true)}>
         <Suspense fallback={null}>
           <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
-            <ConstructionScene layout={layout} tier={tier} onReady={handleReady} centered={centered} />
+            <ConstructionScene layout={layout} tier={tier} onReady={handleReady} centered={centered} active={active} />
           </div>
         </Suspense>
       </SceneErrorBoundary>
-      {showScrim && (
-        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[52vw] bg-gradient-to-r from-cal/80 via-cal/35 to-transparent md:block" />
-      )}
+      <div
+        className={`pointer-events-none absolute inset-y-0 left-0 hidden w-[46vw] bg-gradient-to-r from-cal/70 via-cal/20 to-transparent transition-opacity duration-500 md:block ${showScrim ? 'opacity-100' : 'opacity-0'}`}
+      />
     </div>
   )
 }

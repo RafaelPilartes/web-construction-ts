@@ -1,9 +1,16 @@
 import { useState, type RefObject } from 'react'
 import { ScrollTrigger, useGSAP } from '../services/gsapSetup'
 
-/** Index of the phase section that currently crosses the middle of the viewport. */
-export const useActivePhase = (containerRef: RefObject<HTMLElement | null>): number => {
+interface ActivePhase {
+  /** Index of the phase section crossing the middle of the viewport. */
+  activeIndex: number
+  /** True while any phase section is on screen. */
+  inPhases: boolean
+}
+
+export const useActivePhase = (containerRef: RefObject<HTMLElement | null>): ActivePhase => {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [inPhases, setInPhases] = useState(true)
 
   useGSAP(
     () => {
@@ -19,9 +26,15 @@ export const useActivePhase = (containerRef: RefObject<HTMLElement | null>): num
           },
         })
       })
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: 'top top',
+        end: 'bottom 40%',
+        onToggle: (self) => setInPhases(self.isActive),
+      })
     },
     { scope: containerRef },
   )
 
-  return activeIndex
+  return { activeIndex, inPhases }
 }

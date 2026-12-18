@@ -7,7 +7,7 @@ import { registerSmoothScroll } from '../services/smoothScrollService'
 export const useLenisScroll = (enabled: boolean): void => {
   useEffect(() => {
     if (!enabled) return
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 })
+    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, anchors: { offset: -72 } })
     const tick = (time: number) => lenis.raf(time * 1000)
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(tick)

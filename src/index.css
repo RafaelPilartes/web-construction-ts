@@ -66,3 +66,143 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
+/* ── Interaction tokens (values from the animate / emil-design-eng skills) ── */
+@theme {
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Hover styles only on devices that really hover, so taps on phones don't leave elements stuck in a hover state. */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@layer components {
+  /* Instant feedback on press. Covers the colour changes too, so it replaces Tailwind's transition utilities. */
+  .press-feedback {
+    transition-property: transform, color, background-color, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out-quint);
+  }
+  .press-feedback:active {
+    transform: scale(0.97);
+  }
+
+  .orbit-surface:focus-visible {
+    outline: 2px solid var(--color-laterite);
+    outline-offset: -6px;
+    border-radius: 1.5rem;
+  }
+
+  /* Material samples: CSS-only textures. */
+  .swatch-face {
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .swatch-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+  }
+  /* A band of light that sweeps across the sample on hover. */
+  .swatch-face::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
+    transform: translateX(-70%);
+  }
+  .swatch-cal {
+    background: radial-gradient(120% 80% at 20% 10%, #fbf8f3 0%, #efe9df 60%, #e4dccf 100%);
+  }
+  .swatch-laterite {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(143, 63, 31, 0.35) 0 1px, transparent 2px) 0 0 / 14px 14px,
+      radial-gradient(110% 90% at 70% 20%, #c8673a 0%, #b4532a 55%, #8f3f1f 100%);
+  }
+  .swatch-madeira {
+    background:
+      repeating-linear-gradient(90deg, rgba(58, 36, 20, 0.35) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(90deg, #a9784e 0 9px, #9b6c44 9px 13px, #b1835a 13px 26px);
+  }
+  .swatch-betao {
+    background:
+      radial-gradient(circle, rgba(60, 58, 54, 0.55) 0 3px, transparent 4px) 22% 18% / 50% 50%,
+      linear-gradient(180deg, transparent 49.6%, rgba(60, 58, 54, 0.18) 50%, transparent 50.4%) 0 0 / 100% 50%,
+      linear-gradient(160deg, #b9b4ab 0%, #a8a399 100%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .swatch .swatch-face {
+    transition:
+      transform 220ms var(--ease-out-quint),
+      box-shadow 220ms var(--ease-out-quint);
+  }
+  .swatch .swatch-face::after {
+    transition: transform 600ms var(--ease-out-quint);
+  }
+  .swatch:hover .swatch-face {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.6);
+  }
+  .swatch:hover .swatch-face::after {
+    transform: translateX(70%);
+  }
+}
+
+/* ── Scroll entrances: fire once (useRevealOnce), off for reduced motion ── */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-reveal='group']) {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 420ms var(--ease-out-quint),
+      transform 420ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-visible]:not([data-reveal='group']) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Process: the line draws itself, then each step lands on it. */
+  [data-reveal='group'] .process-line {
+    transition: transform 700ms var(--ease-in-out-strong);
+  }
+  @media (min-width: 768px) {
+    [data-reveal='group'] .process-line {
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+  }
+  @media (max-width: 767px) {
+    [data-reveal='group'] .process-line {
+      transform: scaleY(0);
+      transform-origin: center top;
+    }
+  }
+  [data-reveal='group'] .process-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 320ms var(--ease-out-quint),
+      transform 320ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal='group'][data-visible] .process-line {
+    transform: none;
+  }
+  [data-reveal='group'][data-visible] .process-step {
+    opacity: 1;
+    transform: none;
+  }
+}

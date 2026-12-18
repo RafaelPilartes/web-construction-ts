@@ -5,14 +5,20 @@ interface PhaseRailProps {
   phases: PhaseViewModel[]
   activeIndex: number
   onSelect: (index: number) => void
+  visible: boolean
 }
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
 /** Desktop-only index of the six stops, on the right edge. */
-export function PhaseRail({ label, phases, activeIndex, onSelect }: PhaseRailProps) {
+export function PhaseRail({ label, phases, activeIndex, onSelect, visible }: PhaseRailProps) {
   return (
-    <nav aria-label={label} className="fixed right-8 top-1/2 z-20 hidden -translate-y-1/2 md:block">
+    <nav
+      aria-label={label}
+      aria-hidden={visible ? undefined : true}
+      inert={!visible}
+      className={`fixed right-8 top-1/2 z-20 hidden -translate-y-1/2 transition-opacity duration-200 md:block ${visible ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+    >
       <ol className="flex flex-col items-end gap-1">
         {phases.map((phase) => {
           const active = phase.index === activeIndex

@@ -3,7 +3,7 @@ import { gsap, useGSAP } from '../services/gsapSetup'
 
 /**
  * Each phase text fades and rises in as its section arrives and fades out as it leaves.
- * The first block starts visible (it is the hero) and the last one stays.
+ * The first block starts visible (it is the hero). The last one leaves too, making way for "A tua casa".
  */
 export const usePhaseTextReveal = (containerRef: RefObject<HTMLElement | null>, enabled: boolean): void => {
   useGSAP(
@@ -14,7 +14,6 @@ export const usePhaseTextReveal = (containerRef: RefObject<HTMLElement | null>, 
         const section = block.closest('section')
         if (!section) return
         const isFirst = index === 0
-        const isLast = index === blocks.length - 1
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
         })
@@ -25,11 +24,7 @@ export const usePhaseTextReveal = (containerRef: RefObject<HTMLElement | null>, 
           timeline.fromTo(block, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' })
           timeline.to(block, { autoAlpha: 1, duration: 0.3 })
         }
-        if (isLast) {
-          timeline.to(block, { autoAlpha: 1, duration: 0.35 })
-        } else {
-          timeline.to(block, { autoAlpha: 0, y: -40, duration: 0.35, ease: 'power2.in' })
-        }
+        timeline.to(block, { autoAlpha: 0, y: -40, duration: 0.35, ease: 'power2.in' })
       })
     },
     { scope: containerRef, dependencies: [enabled], revertOnUpdate: true },

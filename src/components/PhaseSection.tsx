@@ -23,7 +23,7 @@ export function PhaseSection({ phase, eyebrow, phaseOf, animated, sectionRef }: 
       data-phase-text
       className={
         animated
-          ? 'max-md:rounded-2xl max-md:bg-cal/88 max-md:p-5 max-md:shadow-[0_1px_0_rgba(31,30,27,0.06),0_12px_32px_-12px_rgba(31,30,27,0.25)] max-md:backdrop-blur-md md:max-w-[29rem]'
+          ? 'pointer-events-auto max-md:rounded-2xl max-md:bg-cal/88 max-md:p-5 max-md:shadow-[0_1px_0_rgba(31,30,27,0.06),0_12px_32px_-12px_rgba(31,30,27,0.25)] max-md:backdrop-blur-md md:max-w-[29rem]'
           : 'max-w-[34rem]'
       }
     >
@@ -68,7 +68,7 @@ export function PhaseSection({ phase, eyebrow, phaseOf, animated, sectionRef }: 
       ref={sectionRef}
       data-phase-section
       aria-labelledby={headingId}
-      className="relative flex min-h-svh items-end px-4 pb-[6svh] md:items-center md:px-[6vw] md:pb-0"
+      className="pointer-events-none relative flex min-h-svh items-end px-4 pb-[6svh] md:items-center md:px-[6vw] md:pb-0"
     >
       {textBlock}
     </section>
