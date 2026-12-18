@@ -16,7 +16,7 @@ model into an interactive object, and content sections follow. Seven more pages 
 | `/` | Home: the 3D build, "A tua casa", services, process, works strip, decisions on the plot, numbers and partners, call to action |
 | `/servicos` | Services overview |
 | `/servicos/:slug` | One page per service: what it includes, how it is done, related works, FAQ, other services |
-| `/obras` | Portfolio with filters by type and province (kept in the URL: `?tipo=&provincia=`) and a clickable map of Angola |
+| `/obras` | Showroom of the featured works (the ground eases to each work's tone), then the portfolio with filters by type and province (kept in the URL: `?tipo=&provincia=`) and a clickable map of Angola |
 | `/obras/:slug` | One page per work: cover with the title cut into it, fact sheet, challenge and solution, before/after slider, gallery with a viewer, location on the map, next work |
 | `/sobre` | History timeline, founder's message, values, team, licences and certifications, site safety, press |
 | `/parceiros` | Wall of (fictional) client and supplier logos, drawn in code |
@@ -28,6 +28,12 @@ model into an interactive object, and content sections follow. Seven more pages 
 - **Page transitions (`PageTransitionProvider`, `TransitionLink`):** a curtain in the opening's colour rises, the page
   swaps and jumps to the top while hidden, then the curtain lifts off the top. Back/forward and reduced motion skip it.
 - **Smooth scrolling:** the home page keeps its own Lenis (tied to the 3D); the other pages get one from the layout.
+- **Header tone:** the bar reads what lies under it on every scroll frame and turns dark over graphite or laterite
+  sections, a dark showroom and the footer.
+- **Showroom (`WorksShowroom`):** the section's ground is a registered colour property (`--showroom-bg`), so the ground
+  and the corner cut into the photo ease together (700 ms). The new photo slides in from the side it was picked on
+  (0.8 s, expo out) and the texts swap in (260 ms blur and rise). Each work's tone lives in `projects.ts` (`tone`).
+- **Buttons:** the main buttons roll their label up to a copy of itself on hover (`RollLabel`).
 
 ## Content (`src/content/`)
 
@@ -142,6 +148,11 @@ The house is grouped by level (ground, upper, roof) for the exploded view. All s
   (`components/home/ProcessIllustration.tsx`). The progress is read from the section position, not from a
   ScrollTrigger, so the pins above and below cannot shift it.
 - **Works strip:** the featured works, pinned and sliding sideways, after the house cover flies in.
+- **Band, then before/after:** a band of trade words runs sideways with the scroll (eased, stops when you stop),
+  then one work at a time under a big divider. The divider is a real slider (drag or tap, arrow keys with Shift for
+  bigger steps, Home/End), sweeps once to show it moves, and stops the sweep at the first touch. Each half carries its
+  word (BEFORE / AFTER) set huge and sized by its own length, so it never reaches the other half. Picking another
+  work wipes the new pair in from the side it was picked on.
 - **Decisions on the plot:** a cross-section of a plot (sun path, house on its slab, soil layers). Five decisions
   (soil test, orientation, drainage, slab level, materials) each bring their layer forward and animate it.
 - **Numbers and partners:** six counters that run up once, then a slow belt of partner logos.
