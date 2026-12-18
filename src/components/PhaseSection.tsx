@@ -15,6 +15,9 @@ const pad = (value: number) => String(value).padStart(2, '0')
 
 export function PhaseSection({ phase, eyebrow, phaseOf, animated, sectionRef }: PhaseSectionProps) {
   const isFirst = phase.index === 0
+  // Inside the house, window frames, the tree and the door jamb pass behind the text during the walk in:
+  // that stop gets the same frosted cal plate as the phone cards, on every screen.
+  const plated = phase.id === 'interior'
   const Heading = isFirst ? 'h1' : 'h2'
   const headingId = `phase-${phase.id}-title`
 
@@ -23,7 +26,9 @@ export function PhaseSection({ phase, eyebrow, phaseOf, animated, sectionRef }: 
       data-phase-text
       className={
         animated
-          ? 'pointer-events-auto max-md:rounded-2xl max-md:bg-cal/88 max-md:p-5 max-md:shadow-[0_1px_0_rgba(31,30,27,0.06),0_12px_32px_-12px_rgba(31,30,27,0.25)] max-md:backdrop-blur-md md:max-w-[29rem]'
+          ? `pointer-events-auto max-md:rounded-2xl max-md:bg-cal/88 max-md:p-5 max-md:shadow-[0_1px_0_rgba(31,30,27,0.06),0_12px_32px_-12px_rgba(31,30,27,0.25)] max-md:backdrop-blur-md md:max-w-[29rem] ${
+              plated ? 'md:max-w-[31rem] md:rounded-[1.75rem] md:bg-cal/90 md:p-8 md:shadow-[0_1px_0_rgba(31,30,27,0.06),0_24px_48px_-24px_rgba(31,30,27,0.4)] md:backdrop-blur-lg' : ''
+            }`
           : 'max-w-[34rem]'
       }
     >
