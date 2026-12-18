@@ -54,6 +54,7 @@ export interface PagesCopy {
     processTitle: string
     relatedTitle: string
     faqTitle: string
+    faqLead: string
     otherTitle: string
     ctaTitle: string
     ctaBody: string

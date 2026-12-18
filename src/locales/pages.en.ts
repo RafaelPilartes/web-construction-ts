@@ -101,6 +101,7 @@ export const pagesEn: PagesCopy = {
     processTitle: 'How we do it',
     relatedTitle: 'Projects in this service',
     faqTitle: 'Frequently asked questions',
+    faqLead: 'Before you ask for a quote.',
     otherTitle: 'Other services',
     ctaTitle: 'Have a project like this?',
     ctaBody: 'Tell us where it is and what you need. We will book a visit, no strings attached.',

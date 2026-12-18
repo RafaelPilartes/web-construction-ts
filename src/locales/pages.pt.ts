@@ -101,6 +101,7 @@ export const pagesPt: PagesCopy = {
     processTitle: 'Como fazemos',
     relatedTitle: 'Obras deste serviço',
     faqTitle: 'Perguntas frequentes',
+    faqLead: 'Antes de pedir um orçamento.',
     otherTitle: 'Outros serviços',
     ctaTitle: 'Tem uma obra destas?',
     ctaBody: 'Diga-nos onde fica e o que precisa. Marcamos uma visita sem compromisso.',
