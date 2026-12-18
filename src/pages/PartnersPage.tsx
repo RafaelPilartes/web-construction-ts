@@ -31,8 +31,8 @@ function LogoWall({ partners, sinceLabel }: { partners: Partner[]; sinceLabel: (
         const wide = wideIndexes.has(index)
         return (
           <li key={partner.id} data-reveal style={revealDelay((index % 4) * 50)} className={wide ? 'col-span-2' : ''}>
-            <div tabIndex={0} className="logo-tile group relative grid h-36 place-items-center overflow-hidden rounded-[1.25rem] bg-(--theme-panel) px-6 outline-none focus-visible:ring-2 focus-visible:ring-laterite md:h-44">
-              <PartnerLogo id={partner.id} label={partner.name} className={`h-auto text-(--theme-ink) transition-[opacity,transform] duration-300 ease-[var(--ease-out-quint)] group-hover:-translate-y-3 group-hover:opacity-20 group-focus-visible:-translate-y-3 group-focus-visible:opacity-20 ${wide ? 'w-full max-w-[17rem]' : 'w-full max-w-[13rem]'}`} />
+            <div tabIndex={0} className="logo-tile group relative grid h-32 place-items-center overflow-hidden rounded-[1.25rem] bg-(--theme-panel) px-4 md:h-44 md:px-6 outline-none focus-visible:ring-2 focus-visible:ring-laterite">
+              <PartnerLogo id={partner.id} label={partner.name} className={`h-auto max-h-16 text-(--theme-ink) transition-[opacity,transform] duration-300 ease-[var(--ease-out-quint)] group-hover:-translate-y-3 group-hover:opacity-20 group-focus-visible:-translate-y-3 group-focus-visible:opacity-20 ${wide ? 'w-full max-w-[16rem]' : 'w-full max-w-[12rem]'}`} />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full p-4 transition-transform duration-300 ease-[var(--ease-out-quint)] group-hover:translate-y-0 group-focus-visible:translate-y-0">
                 <p className="font-display text-[1rem] leading-tight text-(--theme-ink)">{partner.name}</p>
                 <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-(--theme-accent)">

@@ -53,7 +53,7 @@ export function NumbersSection() {
             <ul key={copyIndex} aria-hidden={copyIndex === 1 ? true : undefined} className="logo-belt-row flex shrink-0 gap-4">
               {PARTNERS.map((partner) => (
                 <li key={partner.id} className="grid h-24 w-56 place-items-center rounded-2xl bg-(--theme-panel) px-6">
-                  <PartnerLogo id={partner.id} label={partner.name} className="h-auto w-full text-(--theme-ink)/85" />
+                  <PartnerLogo id={partner.id} label={partner.name} className="h-auto max-h-14 w-full text-(--theme-ink)/85" />
                 </li>
               ))}
             </ul>

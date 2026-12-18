@@ -21,7 +21,9 @@ No third-party 3D assets. The house, furniture, trees, palms, street and neighbo
 | GSAP, @gsap/react | GSAP Standard "No Charge" License (free, including commercial use) |
 | Lenis | MIT |
 | React, Vite, Tailwind CSS | MIT |
+| React Router | MIT |
 | playwright-core (dev only, for captures) | Apache-2.0 |
+| sharp (dev only, for the photo grade) | Apache-2.0 |
 
 ## Images
 
@@ -69,3 +71,14 @@ Free photos under the [Unsplash License](https://unsplash.com/license) (free for
 | `villas-tree` | [Lukas Tennie](https://unsplash.com/@luk10) | https://unsplash.com/photos/d6DtdiBxBVc |
 | `road-truck-curve` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/wVb74uyGWlk |
 | `road-seal` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/0HtMQTjbCdw |
+
+## Map
+
+The outline of Angola in `src/constants/angolaMap.constant.ts` comes from [Natural Earth](https://www.naturalearthdata.com/)
+1:50m admin-0 countries (public domain), projected and simplified for this project. Province capitals and their
+coordinates are public geography. The illustration around it (hatching, compass, scale bar, pins) is drawn here.
+
+## Drawings and logos
+
+The service icons, process drawings, the plot cross-section and the partner logos are drawn in code for this
+project. The partner companies are fictional; none of the logos belongs to a real brand.

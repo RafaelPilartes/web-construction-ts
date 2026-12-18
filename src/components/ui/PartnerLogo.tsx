@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { PartnerLogoId } from '../../types/content/people.interface'
 
 /**
@@ -153,8 +153,24 @@ const FONTS = {
 export function PartnerLogo({ id, label, className = '' }: { id: PartnerLogoId; label: string; className?: string }) {
   const logo = MARKS[id]
   const font = FONTS[logo.font ?? 'default']
+  const content = useRef<SVGGElement>(null)
+  // The box is trimmed to the drawing once the fonts are in, so short wordmarks are not shrunk by empty space.
+  const [viewBox, setViewBox] = useState('0 0 250 64')
+  useLayoutEffect(() => {
+    let cancelled = false
+    const fit = () => {
+      const box = content.current?.getBBox()
+      if (!cancelled && box && box.width > 0) setViewBox(`${box.x - 2} 0 ${box.width + 4} 64`)
+    }
+    fit()
+    void document.fonts?.ready.then(fit)
+    return () => {
+      cancelled = true
+    }
+  }, [id])
   return (
-    <svg viewBox="0 0 250 64" role="img" aria-label={label} className={className}>
+    <svg viewBox={viewBox} role="img" aria-label={label} className={className}>
+      <g ref={content}>
       <g>{logo.mark}</g>
       <text x="66" y={logo.sub ? 32 : 40} fill="currentColor" style={{ ...font, fontSize: logo.font === 'wide' ? 19 : logo.word.length > 10 ? 20 : 24 }}>
         {logo.word}
@@ -164,6 +180,7 @@ export function PartnerLogo({ id, label, className = '' }: { id: PartnerLogoId; 
           {logo.sub}
         </text>
       )}
+      </g>
     </svg>
   )
 }
