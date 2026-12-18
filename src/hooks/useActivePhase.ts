@@ -26,11 +26,13 @@ export const useActivePhase = (containerRef: RefObject<HTMLElement | null>): Act
           },
         })
       })
+      // Starts before scroll 0, so the trigger is active on load; onRefresh syncs the state after resizes and jumps.
       ScrollTrigger.create({
         trigger: containerRef.current,
-        start: 'top top',
+        start: 'top bottom',
         end: 'bottom 40%',
         onToggle: (self) => setInPhases(self.isActive),
+        onRefresh: (self) => setInPhases(self.isActive),
       })
     },
     { scope: containerRef },
