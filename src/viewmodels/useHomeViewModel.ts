@@ -1,0 +1,53 @@
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { PHASE_IDS } from '../constants/phases.constant'
+import { useActivePhase } from '../hooks/useActivePhase'
+import { useLenisScroll } from '../hooks/useLenisScroll'
+import { useLocale } from '../hooks/useLocale'
+import { usePhaseTextReveal } from '../hooks/usePhaseTextReveal'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useSceneLayout } from '../hooks/useSceneLayout'
+import { useSceneScrollDriver } from '../hooks/useSceneScrollDriver'
+import { detectDeviceTier } from '../services/deviceTierService'
+import { scrollToElement } from '../services/smoothScrollService'
+import { isWebGLAvailable } from '../services/webglSupportService'
+import type { PhaseViewModel } from '../types/phaseViewModel.interface'
+
+export const useHomeViewModel = () => {
+  const { copy, locale, setLocale } = useLocale()
+  const reducedMotion = usePrefersReducedMotion()
+  const layout = useSceneLayout()
+  const [tier] = useState(detectDeviceTier)
+  const [webglAvailable] = useState(isWebGLAvailable)
+
+  /** Animated mode: fixed 3D scene driven by scroll. Otherwise: stacked still images, no motion. */
+  const animated = webglAvailable && !reducedMotion
+
+  const phasesRef = useRef<HTMLDivElement>(null)
+  useLenisScroll(animated)
+  useSceneScrollDriver(phasesRef, animated)
+  usePhaseTextReveal(phasesRef, animated)
+  const activePhaseIndex = useActivePhase(phasesRef)
+
+  const phases = useMemo<PhaseViewModel[]>(
+    () => PHASE_IDS.map((id, index) => ({ id, index, number: index + 1, copy: copy.phases[id] })),
+    [copy],
+  )
+
+  const selectPhase = useCallback((index: number) => {
+    const section = phasesRef.current?.querySelectorAll<HTMLElement>('[data-phase-section]')[index]
+    if (section) scrollToElement(section)
+  }, [])
+
+  return {
+    copy,
+    locale,
+    setLocale,
+    layout,
+    tier,
+    animated,
+    phases,
+    phasesRef,
+    activePhaseIndex,
+    selectPhase,
+  }
+}
