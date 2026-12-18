@@ -15,7 +15,7 @@ interface ShowcaseControlsProps {
 
 export function ShowcaseControls({ copy, facade, night, exploded, onFacadeChange, onNightChange, onExplodedChange }: ShowcaseControlsProps) {
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-4">
+    <div className="flex flex-wrap gap-x-6 gap-y-2.5 md:gap-y-4">
       <SegmentedControl
         legend={copy.facadeLabel}
         value={facade}

@@ -5,7 +5,7 @@ import type { SceneLayout } from '../types/sceneLayout.type'
 /** Home pose of the "A tua casa" view: front-right of the house, looking slightly down. */
 export const ORBIT_HOME: Record<SceneLayout, OrbitPose> = {
   desktop: { target: [0.5, 2.4, -0.5], azimuth: 0.62, polar: 1.12, radius: 36, fov: 34, shiftX: -0.14, shiftY: 0.04 },
-  mobile: { target: [0.5, 2.6, -0.5], azimuth: 0.62, polar: 1.1, radius: 50, fov: 38, shiftX: 0, shiftY: 0.12 },
+  mobile: { target: [0.5, 2.4, -0.5], azimuth: 0.62, polar: 1.08, radius: 64, fov: 38, shiftX: 0, shiftY: 0.04 },
 }
 
 /** Offsets allowed around the home pose. Polar never drops low enough to look from under the ground. */
