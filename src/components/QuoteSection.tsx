@@ -20,13 +20,13 @@ function Field({ name, label, optionalLabel, error, children, className }: Field
   const errorId = `${id}-error`
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium text-grafite">
+      <label htmlFor={id} className="text-sm font-medium text-(--theme-ink)">
         {label}
-        {optionalLabel && <span className="font-normal text-grafite-soft"> ({optionalLabel})</span>}
+        {optionalLabel && <span className="font-normal text-(--theme-soft)"> ({optionalLabel})</span>}
       </label>
       {children({ id, describedBy: error ? errorId : undefined })}
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-laterite-deep">
+        <p id={errorId} className="mt-1.5 text-sm font-medium text-(--theme-accent)">
           {error}
         </p>
       )}
@@ -45,22 +45,22 @@ export function QuoteSection({ copy }: { copy: SiteCopy['quote'] }) {
   }, [sent])
 
   return (
-    <section id="quote" aria-labelledby="quote-title" className="scroll-mt-20 px-5 py-20 md:px-10 md:py-32">
+    <section id="quote" data-theme="laterite" aria-labelledby="quote-title" className="scroll-mt-20 px-5 py-20 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.15fr] md:gap-16">
         <div>
           <SectionHeading id="quote-title" copy={copy} />
-          <p data-reveal className="mt-8 flex items-start gap-3 rounded-2xl border border-dashed border-grafite/25 p-4 text-sm leading-relaxed text-grafite-soft">
-            <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-laterite" />
+          <p data-reveal className="mt-8 flex items-start gap-3 rounded-2xl border border-dashed border-(--theme-line) p-4 text-sm leading-relaxed text-(--theme-soft)">
+            <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-(--theme-accent)" />
             {copy.demoNotice}
           </p>
         </div>
 
-        <div data-reveal className="rounded-3xl bg-areia/45 p-5 md:p-8">
+        <div data-reveal className="rounded-3xl bg-(--theme-panel) p-5 md:p-8">
           {sent ? (
             <div ref={sentRef} tabIndex={-1} role="status" className="flex min-h-[24rem] flex-col justify-center outline-none">
-              <p className="font-display text-[1.8rem] leading-tight text-grafite">{copy.sentTitle}</p>
-              <p className="mt-3 max-w-[26rem] leading-relaxed text-grafite-soft">{copy.sentBody}</p>
-              <button type="button" onClick={reset} className="press-feedback mt-8 self-start rounded-full border border-grafite/25 px-5 py-3 text-sm font-medium text-grafite hover-fine:bg-grafite/[0.06]">
+              <p className="font-display text-[1.8rem] leading-tight text-(--theme-ink)">{copy.sentTitle}</p>
+              <p className="mt-3 max-w-[26rem] leading-relaxed text-(--theme-soft)">{copy.sentBody}</p>
+              <button type="button" onClick={reset} className="press-feedback mt-8 self-start rounded-full border border-(--theme-line) px-5 py-3 text-sm font-medium text-(--theme-ink) hover-fine:bg-white/10">
                 {copy.sendAnother}
               </button>
             </div>
@@ -106,9 +106,12 @@ export function QuoteSection({ copy }: { copy: SiteCopy['quote'] }) {
                 )}
               </Field>
               <div className="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">
-                <p className="text-sm text-grafite-soft">{copy.demoNotice}</p>
-                <button type="submit" className="press-feedback min-h-12 rounded-full bg-laterite px-7 font-medium text-cal hover-fine:bg-laterite-deep">
+                <p className="text-sm text-(--theme-soft)">{copy.demoNotice}</p>
+                <button type="submit" className="press-feedback cta-arrow group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-(--theme-cta) px-7 font-medium text-(--theme-cta-ink) hover-fine:brightness-110">
                   {copy.submit}
+                  <svg viewBox="0 0 20 20" className="cta-arrow-icon size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 10h11M11 6l4 4-4 4" />
+                  </svg>
                 </button>
               </div>
             </form>
