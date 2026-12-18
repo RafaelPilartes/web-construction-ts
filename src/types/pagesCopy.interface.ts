@@ -46,6 +46,10 @@ export interface PagesCopy {
       materialsLabel: string
     }
     numbers: SectionHeading
+    /** Words of the band that runs before the before/after section, and of the one before the closing call. */
+    band: string[]
+    bandSecond: string[]
+    beforeAfter: SectionHeading & { pick: string; hint: string; cta: string }
     partners: SectionHeading & { cta: string }
     cta: SectionHeading & { primary: string; secondary: string }
   }
@@ -71,6 +75,14 @@ export interface PagesCopy {
     clear: string
     mapTitle: string
     mapHint: string
+    showroom: {
+      kicker: string
+      title: string
+      pick: string
+      count: (index: number, total: number) => string
+      see: string
+      similar: string
+    }
   }
   project: {
     back: string

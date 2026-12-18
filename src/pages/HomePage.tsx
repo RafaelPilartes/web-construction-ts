@@ -3,7 +3,9 @@ import { PhaseSection } from '../components/PhaseSection'
 import { SceneStage } from '../components/SceneStage'
 import { ShowcaseSection } from '../components/ShowcaseSection'
 import { WorksSection } from '../components/WorksSection'
+import { BeforeAfterSection } from '../components/home/BeforeAfterSection'
 import { DecisionsSection } from '../components/home/DecisionsSection'
+import { ScrollBand } from '../components/ui/ScrollBand'
 import { HomeCtaSection } from '../components/home/HomeCtaSection'
 import { HomeServicesSection } from '../components/home/HomeServicesSection'
 import { NumbersSection } from '../components/home/NumbersSection'
@@ -48,8 +50,15 @@ export function HomePage() {
           <HomeServicesSection />
           <ProcessSection coverAlt={copy.works.coverAlt} />
           <WorksSection coverAlt={copy.works.coverAlt} animated={animated} />
+          <div data-theme="grafite">
+            <ScrollBand items={copy.pages.home.band} tone="outline" />
+          </div>
+          <BeforeAfterSection />
           <DecisionsSection />
           <NumbersSection />
+          <div data-theme="laterite">
+            <ScrollBand items={copy.pages.home.bandSecond} direction={-1} tone="grafite" />
+          </div>
           <HomeCtaSection />
         </div>
       </main>

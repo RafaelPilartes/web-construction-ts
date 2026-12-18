@@ -8,6 +8,7 @@ import { CtaBand } from '../components/ui/CtaBand'
 import { Kicker } from '../components/ui/Kicker'
 import { Lightbox } from '../components/ui/Lightbox'
 import { Photo } from '../components/ui/Photo'
+import { ScrollBand } from '../components/ui/ScrollBand'
 import { ROUTES, projectRoute, serviceRoute } from '../constants/routes.constant'
 import { PROJECTS, projectBySlug, provinceById, serviceBySlug } from '../content'
 import { useLocale } from '../hooks/useLocale'
@@ -131,6 +132,9 @@ function ProjectView({ project }: { project: Project }) {
         </div>
       </section>
 
+      {project.beforeAfter && (
+        <ScrollBand items={[project.place, province?.name ?? '', String(project.year), t(project.headline), service ? t(service.title) : '']} tone="outline" />
+      )}
       {project.beforeAfter && (
         <section className="theme-grafite px-5 py-20 md:px-10 md:py-28">
           <div className="mx-auto max-w-6xl">

@@ -136,7 +136,7 @@ export function DecisionsSection() {
   const activeItem = text.items.find((item) => item.id === active) ?? text.items[0]
 
   return (
-    <section data-theme="cal" aria-labelledby="decisions-title" className="px-5 py-20 md:px-10 md:py-32">
+    <section data-theme="areia" aria-labelledby="decisions-title" className="px-5 py-20 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading id="decisions-title" copy={text} layout="split" />
         <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-[0.9fr_1.3fr] lg:gap-14">
