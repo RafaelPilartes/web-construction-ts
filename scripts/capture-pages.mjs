@@ -46,9 +46,9 @@ for (const viewport of viewports) {
     // Wait for the opening screen to lift.
     await page.waitForTimeout(2600)
     // Lazy images grow the page as it scrolls, so the height is read again on every step.
-    for (let y = 0; y < (await page.evaluate(() => document.documentElement.scrollHeight)); y += Math.round(viewport.height * 0.6)) {
+    for (let y = 0; y < (await page.evaluate(() => document.documentElement.scrollHeight)); y += Math.round(viewport.height * 0.33)) {
       await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y)
-      await page.waitForTimeout(140)
+      await page.waitForTimeout(110)
     }
     await page.waitForTimeout(700)
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
