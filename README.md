@@ -111,7 +111,7 @@ Micro-interactions follow the Emil Kowalski skills:
 
 All of it is switched off by `prefers-reduced-motion`.
 
-- **Opening (`IntroOverlay`):** once per session the Soleira doorway is drawn, the light falls through it, the
+- **Opening (`IntroOverlay`):** on every full page load the Soleira doorway is drawn, the light falls through it, the
   threshold stone slides in and the wordmark rises letter by letter. The curtain then lifts, in about 1.8 s. It never
   waits for the 3D.
 - **Titles (`useSplitReveal`, `useHeroReveal`):** they rise out of a mask, line by line in the content sections and

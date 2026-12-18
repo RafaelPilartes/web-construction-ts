@@ -8,7 +8,6 @@ import {
 } from '../services/sceneLoadingService'
 import { setScrollPaused } from '../services/smoothScrollService'
 
-const SEEN_KEY = 'soleira.intro.seen'
 /** If the 3D still isn't ready by then, open anyway: the page must be readable before the scene loads. */
 const HOLD_LIMIT_MS = 4500
 /** Door opening of the 48-unit symbol, and its centre (the point the camera "walks" into). */
@@ -21,22 +20,6 @@ const SILL = { x: 6, y: 40, width: 36, height: 4 }
 const CURTAIN_COLOR = '#1b1b19'
 const INTERIOR_COLOR = '#262522'
 
-const alreadySeen = (): boolean => {
-  try {
-    return window.sessionStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-const markSeen = (): void => {
-  try {
-    window.sessionStorage.setItem(SEEN_KEY, '1')
-  } catch {
-    // Storage blocked: the opening simply plays again next time.
-  }
-}
-
 interface IntroOverlayProps {
   enabled: boolean
   loadingLabel: string
@@ -45,14 +28,14 @@ interface IntroOverlayProps {
 }
 
 /**
- * Opening screen, once per session. On a dark ground the doorway is drawn and fills, the late light slides
+ * Opening screen, on every full page load. On a dark ground the doorway is drawn and fills, the late light slides
  * in through it and spills onto the floor, the threshold stone settles and the wordmark rises. A hairline under
  * it follows the real loading milestones of the 3D scene. Then the camera walks into the door: the opening
  * grows to fill the screen and the page appears through it. About 2.3 s when the scene is already loaded,
  * up to HOLD_LIMIT_MS (plus the opening) while it is still loading.
  */
 export function IntroOverlay({ enabled, loadingLabel, progressLabel, onDone }: IntroOverlayProps) {
-  const [visible] = useState(() => enabled && !alreadySeen())
+  const [visible] = useState(() => enabled)
   const [finished, setFinished] = useState(false)
   const [viewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }))
   const root = useRef<HTMLDivElement>(null)
@@ -121,7 +104,6 @@ export function IntroOverlay({ enabled, loadingLabel, progressLabel, onDone }: I
             delay: isLoaded(getSceneLoadStage()) ? 0.15 : 0,
             onComplete: () => {
               gsap.ticker.remove(tick)
-              markSeen()
               setFinished(true)
             },
           })
