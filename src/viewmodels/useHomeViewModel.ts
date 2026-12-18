@@ -1,6 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { PHASE_IDS } from '../constants/phases.constant'
 import { useActivePhase } from '../hooks/useActivePhase'
+import { useContentMotion } from '../hooks/useContentMotion'
+import { useHeroReveal } from '../hooks/useHeroReveal'
+import { useSplitReveal } from '../hooks/useSplitReveal'
+import { useTiltCards } from '../hooks/useTiltCards'
 import { useLenisScroll } from '../hooks/useLenisScroll'
 import { useLocale } from '../hooks/useLocale'
 import { usePhaseTextReveal } from '../hooks/usePhaseTextReveal'
@@ -27,12 +31,20 @@ export const useHomeViewModel = () => {
   const phasesRef = useRef<HTMLDivElement>(null)
   const showcaseRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const mainRef = useRef<HTMLElement>(null)
+  const [introDone, setIntroDone] = useState(false)
+  const finishIntro = useCallback(() => setIntroDone(true), [])
   useLenisScroll(animated)
   useSceneScrollDriver(phasesRef, animated)
   usePhaseTextReveal(phasesRef, animated)
   const { activeIndex: activePhaseIndex, inPhases } = useActivePhase(phasesRef)
   const { sceneActive } = useShowcaseScroll(showcaseRef, animated)
   useRevealOnce(contentRef)
+  // Content motion is created after the build and showcase triggers, so ScrollTrigger refreshes in page order.
+  useContentMotion(contentRef, animated, reducedMotion)
+  useSplitReveal(mainRef, !reducedMotion, locale)
+  useHeroReveal(phasesRef, introDone, animated, locale)
+  useTiltCards(contentRef, !reducedMotion)
 
   const phases = useMemo<PhaseViewModel[]>(
     () => PHASE_IDS.map((id, index) => ({ id, index, number: index + 1, copy: copy.phases[id] })),
@@ -55,6 +67,10 @@ export const useHomeViewModel = () => {
     phasesRef,
     showcaseRef,
     contentRef,
+    mainRef,
+    introDone,
+    finishIntro,
+    reducedMotion,
     activePhaseIndex,
     inPhases,
     sceneActive,

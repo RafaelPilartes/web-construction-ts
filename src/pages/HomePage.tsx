@@ -1,3 +1,4 @@
+import { IntroOverlay } from '../components/IntroOverlay'
 import { MaterialsSection } from '../components/MaterialsSection'
 import { PhaseRail } from '../components/PhaseRail'
 import { PhaseSection } from '../components/PhaseSection'
@@ -17,6 +18,7 @@ export function HomePage() {
 
   return (
     <>
+      <IntroOverlay enabled={animated} label="Soleira" onDone={viewModel.finishIntro} />
       <SiteHeader
         copy={copy}
         locale={viewModel.locale}
@@ -44,17 +46,17 @@ export function HomePage() {
           />
         </>
       )}
-      <main id="top" className={`relative z-10 ${animated ? '' : 'pt-20 md:pt-24'}`}>
+      <main ref={viewModel.mainRef} id="top" className={`relative z-10 ${animated ? '' : 'pt-20 md:pt-24'}`}>
         <div ref={viewModel.phasesRef}>
           {viewModel.phases.map((phase) => (
             <PhaseSection key={phase.id} phase={phase} eyebrow={copy.intro.eyebrow} phaseOf={copy.rail.phaseOf} animated={animated} />
           ))}
         </div>
         <ShowcaseSection copy={copy.showcase} animated={animated} sectionRef={viewModel.showcaseRef} />
-        <div ref={viewModel.contentRef} className="relative bg-cal">
+        <div ref={viewModel.contentRef} className="content-themed relative">
           <ServicesSection copy={copy.services} />
-          <ProcessSection copy={copy.process} />
-          <WorksSection copy={copy.works} />
+          <ProcessSection copy={copy.process} coverAlt={copy.works.coverAlt} />
+          <WorksSection copy={copy.works} coverAlt={copy.works.coverAlt} animated={animated} />
           <MaterialsSection copy={copy.materials} />
           <QuoteSection copy={copy.quote} />
         </div>
