@@ -107,6 +107,31 @@ Micro-interactions follow the Emil Kowalski skills:
 - Hover effects only apply on devices that really hover (the `hover-fine:` variant).
 - Group entrances use non-uniform delays and fire once. Nothing animates in from `scale(0)`.
 
+## Page motion (outside the 3D)
+
+All of it is switched off by `prefers-reduced-motion`.
+
+- **Opening (`IntroOverlay`):** once per session the Soleira doorway is drawn, the light falls through it, the
+  threshold stone slides in and the wordmark rises letter by letter. The curtain then lifts, in about 1.8 s. It never
+  waits for the 3D.
+- **Titles (`useSplitReveal`, `useHeroReveal`):** they rise out of a mask, line by line in the content sections and
+  letter by letter in "A tua casa", using GSAP SplitText with `autoSplit`. Split elements are keyed by their text, so a
+  language switch remounts them cleanly.
+- **Colour per section (`useContentMotion`):** the page background and ink fade between themes as sections arrive:
+  cal → areia → grafite (works) → cal → laterite (quote). With reduced motion, each section keeps its own colours
+  instead.
+- **Image across sections:** the finished house leaves the process section and lands, larger, as the cover of the
+  works strip. It uses GSAP Flip with two images sharing `data-flip-id`, so React never has to move a DOM node. It
+  flies back if you scroll up.
+- **Works strip:** pinned and moving sideways with the scroll. The images drift inside their frames and a progress line
+  fills underneath. With reduced motion (or no WebGL) it is a plain grid.
+- **Cards (`useTiltCards`):** work cards and material samples lean towards the pointer and carry a glare. Fine
+  pointers only.
+- **Buttons and links:** press feedback, nav links with an underline that grows, a "Pedir orçamento" button whose
+  arrow steps forward, and a language switch with a sliding indicator.
+
+Check scripts: `capture:intro`, `capture:motion` (Flip, strip and hover) and `check:tilt`.
+
 ## Folder structure
 
 ```
