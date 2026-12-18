@@ -40,13 +40,13 @@ export const pagesEn: PagesCopy = {
   home: {
     services: {
       kicker: 'Services',
-      title: 'Six trades, one company.',
+      title: 'Six trades under one roof.',
       intro: 'From one house to forty kilometres of road. Hire us for the whole job or just one part, and always deal with the same person.',
       all: 'All services',
     },
     process: {
       kicker: 'How we work',
-      title: 'Five steps, always in the same order.',
+      title: 'Five steps we always take in the same order.',
       intro: 'Scroll down the site. Each stage only starts once the one before is signed off with you.',
       steps: [
         { tag: 'Week 1', title: 'Talk', body: 'We listen, visit the plot and talk honestly about budget.' },
@@ -65,7 +65,7 @@ export const pagesEn: PagesCopy = {
     },
     decisions: {
       kicker: 'Before building',
-      title: 'What gets decided on the plot, before the first brick.',
+      title: 'What gets decided on the plot before the first brick.',
       intro: 'Five decisions you cannot see once the house is finished, but that decide whether it lasts.',
       items: [
         { id: 'soil', title: 'Test the soil', body: 'We drill the plot to learn what lies below: fill, laterite, clay or rock. That is what chooses the foundation.', note: 'Bores to 6 m' },
@@ -78,13 +78,13 @@ export const pagesEn: PagesCopy = {
     },
     numbers: {
       kicker: 'In numbers',
-      title: 'Twenty-eight years of building, counted.',
+      title: 'Twenty-eight years of building in numbers.',
     },
     band: ['Footings', 'Frame', 'Walls', 'Roof', 'Roads', 'Water', 'Keys in hand'],
     bandSecond: ['Site visit', 'Fixed price', 'On schedule', 'Written warranty'],
     beforeAfter: {
       kicker: 'Before and after',
-      title: 'The same place, before and after we got there.',
+      title: 'The same place before and after we got there.',
       intro: 'Pick a project and drag the line. Dirt tracks that became roads, frames that became homes.',
       pick: 'Choose the project',
       hint: 'Drag the line, tap the photo or use the arrow keys',
@@ -92,7 +92,7 @@ export const pagesEn: PagesCopy = {
     },
     partners: {
       kicker: 'Who we work with',
-      title: 'Clients who come back, long-standing suppliers.',
+      title: 'Clients who come back and long-standing suppliers.',
       cta: 'See partners and clients',
     },
     cta: {
@@ -105,7 +105,7 @@ export const pagesEn: PagesCopy = {
   },
   services: {
     kicker: 'Services',
-    title: 'From footings to asphalt, from homes to water mains.',
+    title: 'From footings to asphalt and from homes to water mains.',
     intro: 'Six areas with our own crews and machines. In all of them, the same method: see the site first, give a fixed price and keep to the schedule.',
     includesTitle: 'What it includes',
     processTitle: 'How we do it',
@@ -120,7 +120,7 @@ export const pagesEn: PagesCopy = {
   },
   projects: {
     kicker: 'Projects',
-    title: 'Work done, from Cabinda to Cunene.',
+    title: 'Work done from Cabinda to Cunene.',
     intro: 'A selection of what we have built. Filter by type of work or by province, or tap a province on the map.',
     filterType: 'Type of work',
     filterProvince: 'Province',
@@ -186,7 +186,7 @@ export const pagesEn: PagesCopy = {
   },
   partners: {
     kicker: 'Partners and clients',
-    title: 'Who trusts us, and who we trust.',
+    title: 'Who trusts us and whom we trust.',
     intro: 'Clients who call us again and suppliers we have worked with for years. A good building depends on both.',
     clients: 'Clients',
     suppliers: 'Suppliers and technical partners',

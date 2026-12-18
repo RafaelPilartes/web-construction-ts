@@ -40,13 +40,13 @@ export const pagesPt: PagesCopy = {
   home: {
     services: {
       kicker: 'Serviços',
-      title: 'Seis ofícios, uma só empresa.',
+      title: 'Seis ofícios numa só empresa.',
       intro: 'De uma casa a quarenta quilómetros de estrada. Pode contratar a obra inteira ou só uma parte, e fala sempre com a mesma pessoa.',
       all: 'Todos os serviços',
     },
     process: {
       kicker: 'Como trabalhamos',
-      title: 'Cinco passos, sempre pela mesma ordem.',
+      title: 'Cinco passos que damos sempre pela mesma ordem.',
       intro: 'Desça pela obra. Cada etapa só começa quando a anterior está fechada consigo.',
       steps: [
         { tag: 'Semana 1', title: 'Conversa', body: 'Ouvimos o que precisa, visitamos o terreno e falamos de orçamento com franqueza.' },
@@ -65,7 +65,7 @@ export const pagesPt: PagesCopy = {
     },
     decisions: {
       kicker: 'Antes da obra',
-      title: 'O que se decide no terreno, antes do primeiro tijolo.',
+      title: 'O que se decide no terreno antes do primeiro tijolo.',
       intro: 'Cinco decisões que não se veem quando a casa está pronta, mas que decidem se ela dura.',
       items: [
         { id: 'soil', title: 'Sondar o solo', body: 'Furamos o terreno para saber o que há por baixo: aterro, laterite, argila ou rocha. É isso que escolhe a fundação.', note: 'Sondagem até 6 m' },
@@ -78,13 +78,13 @@ export const pagesPt: PagesCopy = {
     },
     numbers: {
       kicker: 'Em números',
-      title: 'Vinte e oito anos de obra, contados.',
+      title: 'Vinte e oito anos de obra em números.',
     },
     band: ['Fundação', 'Estrutura', 'Paredes', 'Cobertura', 'Estrada', 'Água', 'Chaves na mão'],
     bandSecond: ['Visita ao terreno', 'Preço fechado', 'Prazo cumprido', 'Garantia por escrito'],
     beforeAfter: {
       kicker: 'Antes e depois',
-      title: 'O mesmo sítio, antes e depois de passarmos por lá.',
+      title: 'O mesmo sítio antes e depois de passarmos por lá.',
       intro: 'Escolha uma obra e arraste a linha. Picadas que viraram estradas, estruturas que viraram casas.',
       pick: 'Escolher a obra',
       hint: 'Arraste a linha, toque na fotografia ou use as setas',
@@ -92,7 +92,7 @@ export const pagesPt: PagesCopy = {
     },
     partners: {
       kicker: 'Com quem trabalhamos',
-      title: 'Clientes que voltam, fornecedores de longa data.',
+      title: 'Clientes que voltam e fornecedores de longa data.',
       cta: 'Ver parceiros e clientes',
     },
     cta: {
@@ -105,7 +105,7 @@ export const pagesPt: PagesCopy = {
   },
   services: {
     kicker: 'Serviços',
-    title: 'Da fundação ao asfalto, da casa à rede de água.',
+    title: 'Da fundação ao asfalto e da casa à rede de água.',
     intro: 'Seis áreas com equipas e máquinas próprias. Em todas, o mesmo método: ver o terreno primeiro, dar um preço fechado e cumprir o prazo.',
     includesTitle: 'O que inclui',
     processTitle: 'Como fazemos',
@@ -120,7 +120,7 @@ export const pagesPt: PagesCopy = {
   },
   projects: {
     kicker: 'Obras',
-    title: 'Obras feitas, de Cabinda ao Cunene.',
+    title: 'Obras feitas de Cabinda ao Cunene.',
     intro: 'Uma seleção do que construímos. Filtre por tipo de obra ou por província, ou toque numa província no mapa.',
     filterType: 'Tipo de obra',
     filterProvince: 'Província',
@@ -186,7 +186,7 @@ export const pagesPt: PagesCopy = {
   },
   partners: {
     kicker: 'Parceiros e clientes',
-    title: 'Quem confia em nós, e em quem confiamos.',
+    title: 'Quem confia em nós e em quem nós confiamos.',
     intro: 'Clientes que voltam a chamar-nos e fornecedores com quem trabalhamos há anos. Uma obra boa depende dos dois.',
     clients: 'Clientes',
     suppliers: 'Fornecedores e parceiros técnicos',

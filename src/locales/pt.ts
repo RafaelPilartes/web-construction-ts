@@ -29,7 +29,7 @@ export const pt: SiteCopy = {
     },
     structure: {
       kicker: 'Pilares e vigas',
-      title: 'Primeiro, o esqueleto.',
+      title: 'Primeiro vem o esqueleto.',
       body: 'Os pilares sobem nos cantos e onde há mais carga, as vigas ligam-nos e betona-se a laje do primeiro piso. É esta estrutura de betão armado que leva o peso da casa até à fundação.',
       stillAlt: 'Estrutura de betão de dois pisos: pilares, vigas e a laje do primeiro piso com a pala da entrada.',
     },
