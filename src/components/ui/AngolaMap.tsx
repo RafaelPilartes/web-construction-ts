@@ -36,7 +36,7 @@ export function AngolaMap({ title, counts = {}, selected = null, onSelect, pin, 
 
   return (
     <figure className={className}>
-      <svg viewBox={`-30 -20 ${width + 60} ${height + 40}`} role="img" aria-labelledby={`${id}-title`} className="h-auto w-full overflow-visible">
+      <svg viewBox={`-64 -20 ${width + 94} ${height + 40}`} role="img" aria-labelledby={`${id}-title`} className="h-auto w-full overflow-visible">
         <title id={`${id}-title`}>{title}</title>
         <defs>
           <pattern id={`${id}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
@@ -49,11 +49,11 @@ export function AngolaMap({ title, counts = {}, selected = null, onSelect, pin, 
 
         {/* Ocean side: a few drawn swell lines. */}
         <g stroke="#4a4741" strokeOpacity="0.16" fill="none" strokeWidth="1.2">
-          <path d="M-20 300c12-6 24-6 36 0s24 6 36 0" />
-          <path d="M-14 330c12-6 24-6 36 0s24 6 36 0" />
-          <path d="M-24 470c12-6 24-6 36 0s24 6 36 0" />
+          <path d="M-58 300c10-5 20-5 30 0s20 5 30 0" />
+          <path d="M-52 326c10-5 20-5 30 0s20 5 30 0" />
+          <path d="M-60 470c10-5 20-5 30 0s20 5 30 0" />
         </g>
-        <text x="-6" y="400" transform="rotate(-90 -6 400)" className="fill-[#4a4741]/55 font-mono text-[11px] uppercase tracking-[0.3em]">
+        <text x="-34" y="420" transform="rotate(-90 -34 420)" className="fill-[#4a4741]/55 font-mono text-[11px] uppercase tracking-[0.3em]">
           Oceano Atlântico
         </text>
 

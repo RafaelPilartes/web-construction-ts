@@ -45,8 +45,8 @@ for (const viewport of viewports) {
     await page.goto(`${baseUrl}${path}`, { waitUntil: 'networkidle' })
     // Wait for the opening screen to lift.
     await page.waitForTimeout(2600)
-    const height = await page.evaluate(() => document.documentElement.scrollHeight)
-    for (let y = 0; y < height; y += Math.round(viewport.height * 0.6)) {
+    // Lazy images grow the page as it scrolls, so the height is read again on every step.
+    for (let y = 0; y < (await page.evaluate(() => document.documentElement.scrollHeight)); y += Math.round(viewport.height * 0.6)) {
       await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y)
       await page.waitForTimeout(140)
     }
