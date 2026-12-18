@@ -9,13 +9,10 @@ export const pt: SiteCopy = {
   header: {
     homeLabel: 'Soleira, voltar ao início',
     languageLabel: 'Idioma',
-    navLabel: 'Secções',
-    nav: { build: 'A obra', showcase: 'A tua casa', services: 'Serviços', quote: 'Orçamento' },
     skipToContent: 'Saltar a animação e ir para os serviços',
-    cta: 'Pedir orçamento',
   },
   intro: {
-    eyebrow: 'Soleira · construção de moradias',
+    eyebrow: 'Soleira · construção e obras',
   },
   phases: {
     terrain: {
@@ -85,106 +82,8 @@ export const pt: SiteCopy = {
     staticNote: 'Movimento reduzido: aqui a casa aparece em imagens paradas, que mudam com as opções.',
     stillAlt: 'A moradia acabada vista de frente e de lado, com a fachada, a luz e a vista escolhidas.',
   },
-  services: {
-    kicker: 'Serviços',
-    title: 'Do terreno às chaves, ou só a parte de que precisa.',
-    intro: 'Pode contratar a obra inteira ou só uma das fases. Em qualquer dos casos, fala sempre com a mesma pessoa do princípio ao fim.',
-    items: [
-      {
-        title: 'Construção de moradias',
-        body: 'Da fundação à entrega das chaves, com uma equipa e um calendário por obra. Betão armado e alvenaria, com os acabamentos escolhidos consigo.',
-      },
-      {
-        title: 'Remodelação',
-        body: 'Cozinhas, casas de banho, fachadas ou a casa inteira. Primeiro vemos o que está por trás das paredes, para o orçamento não mudar a meio da obra.',
-      },
-      {
-        title: 'Projeto e licenciamento',
-        body: 'Arquitetura, especialidades e o processo de licenciamento junto da administração municipal, acompanhados por quem depois vai construir.',
-      },
-      {
-        title: 'Fiscalização de obra',
-        body: 'Já tem empreiteiro? Acompanhamos a obra por si: qualidade do betão e das armaduras, medições, prazos e registo de cada fase.',
-      },
-    ],
-  },
-  process: {
-    kicker: 'Como trabalhamos',
-    title: 'Cinco passos, sempre pela mesma ordem.',
-    steps: [
-      { title: 'Conversa', body: 'Ouvimos o que precisa, visitamos o terreno e falamos de orçamento com franqueza.' },
-      { title: 'Projeto', body: 'Desenhamos a casa consigo e tratamos das especialidades e do licenciamento.' },
-      { title: 'Orçamento fechado', body: 'Um preço por capítulos da obra, com o que está incluído e o que não está.' },
-      { title: 'Obra', body: 'Equipa própria, visita de fiscalização todas as semanas e fotografias de cada fase.' },
-      { title: 'Entrega', body: 'Vistoria final consigo, entrega das chaves e garantias da obra por escrito.' },
-    ],
-  },
   works: {
-    kicker: 'Obras de exemplo',
-    title: 'Três conceitos a partir da mesma maquete.',
-    intro: 'Ainda não há obras para mostrar: a Soleira é uma marca fictícia. Estas imagens saem da maquete 3D desta página, com outros acabamentos, outra luz e outros ângulos.',
-    badge: 'Conceito',
-    note: 'Imagens geradas a partir da maquete. Não são obras reais.',
     coverAlt: 'A moradia acabada da maquete, com jardim, piscina e muro, à luz do fim da tarde.',
-    items: [
-      {
-        title: 'Moradia em laterite',
-        body: 'Fachada na cor da terra vermelha, ripado de madeira e varanda envidraçada sobre a entrada.',
-        alt: 'Conceito: a moradia de dois pisos com a fachada em laterite, vista de frente à luz da tarde.',
-      },
-      {
-        title: 'A casa à noite',
-        body: 'Luzes interiores acesas e piscina iluminada, vista a partir do jardim das traseiras.',
-        alt: 'Conceito: a moradia à noite, vista das traseiras, com as janelas acesas e a piscina iluminada.',
-      },
-      {
-        title: 'Volumes em betão',
-        body: 'Fachada em betão, vista de cima para ler a cobertura plana, o jardim e o deck.',
-        alt: 'Conceito: a moradia com fachada em betão, vista de cima, com a cobertura, o jardim e a piscina.',
-      },
-    ],
-  },
-  materials: {
-    kicker: 'Materiais',
-    title: 'Quatro materiais, escolhidos para o clima.',
-    intro: 'Usamos poucos materiais e usamo-los bem. Estes quatro aguentam o sol, a humidade e as chuvadas.',
-    items: [
-      { id: 'cal', title: 'Cal', body: 'Reboco e pintura de cal nas fachadas. Reflete o sol e deixa a parede respirar.' },
-      { id: 'laterite', title: 'Laterite', body: 'A cor da terra vermelha, em soleiras, ladrilhos e muros.' },
-      { id: 'madeira', title: 'Madeira', body: 'Ripados, portas e decks, tratados para o sol e para a humidade.' },
-      { id: 'betao', title: 'Betão', body: 'Lajes, palas e pilares à vista, com a cofragem bem feita.' },
-    ],
-  },
-  quote: {
-    kicker: 'Orçamento',
-    title: 'Conte-nos o que quer construir.',
-    intro: 'Diga-nos o tipo de obra e onde fica. Antes de falarmos de valores, ligamos para fazer as perguntas certas.',
-    demoNotice: 'Formulário de demonstração: nada é enviado nem guardado.',
-    fields: {
-      name: 'Nome',
-      email: 'Email',
-      phone: 'Telefone',
-      optional: 'opcional',
-      projectType: 'Tipo de obra',
-      projectTypes: ['Moradia nova', 'Remodelação', 'Projeto e licenciamento', 'Fiscalização de obra'],
-      location: 'Localização da obra',
-      message: 'Mensagem',
-      messagePlaceholder: 'Terreno, número de quartos, prazos, o que for importante para si.',
-    },
-    submit: 'Enviar pedido',
-    required: 'Preencha este campo.',
-    sentTitle: 'Pedido simulado.',
-    sentBody: 'Isto é uma demonstração: os seus dados não saíram deste ecrã e ninguém os vai receber.',
-    sendAnother: 'Voltar ao formulário',
-  },
-  footer: {
-    tagline: 'Construção de moradias, fase a fase.',
-    contactsLabel: 'Contactos (fictícios)',
-    email: 'ola@soleira.example',
-    phone: '+244 000 000 000',
-    address: 'Talatona, Luanda',
-    contactsNote: 'Endereço, telefone e email inventados para a demonstração.',
-    disclaimer: 'Projeto conceito do portfólio de Rafael Pilartes. A Soleira não existe: a marca, as obras e os contactos são fictícios.',
   },
   pages: pagesPt,
 }

@@ -98,57 +98,6 @@ html.lenis body {
     border-radius: 1.5rem;
   }
 
-  /* Material samples: CSS-only textures. */
-  .swatch-face {
-    position: relative;
-    overflow: hidden;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  }
-  .swatch-face::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: multiply;
-    opacity: 0.35;
-  }
-  /* A band of light that sweeps across the sample on hover. */
-  .swatch-face::after {
-    content: '';
-    position: absolute;
-    inset: -20%;
-    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
-    transform: translateX(-70%);
-  }
-  .swatch-cal {
-    background: radial-gradient(120% 80% at 20% 10%, #fbf8f3 0%, #efe9df 60%, #e4dccf 100%);
-  }
-  .swatch-laterite {
-    background:
-      radial-gradient(circle at 30% 30%, rgba(143, 63, 31, 0.35) 0 1px, transparent 2px) 0 0 / 14px 14px,
-      radial-gradient(110% 90% at 70% 20%, #c8673a 0%, #b4532a 55%, #8f3f1f 100%);
-  }
-  .swatch-madeira {
-    background:
-      repeating-linear-gradient(90deg, rgba(58, 36, 20, 0.35) 0 2px, transparent 2px 26px),
-      repeating-linear-gradient(90deg, #a9784e 0 9px, #9b6c44 9px 13px, #b1835a 13px 26px);
-  }
-  .swatch-betao {
-    background:
-      radial-gradient(circle, rgba(60, 58, 54, 0.55) 0 3px, transparent 4px) 22% 18% / 50% 50%,
-      linear-gradient(180deg, transparent 49.6%, rgba(60, 58, 54, 0.18) 50%, transparent 50.4%) 0 0 / 100% 50%,
-      linear-gradient(160deg, #b9b4ab 0%, #a8a399 100%);
-  }
-}
-
-/* Material samples: a band of light sweeps across on hover (the lean comes from .tilt-card). */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .swatch .swatch-face::after {
-    transition: transform 600ms var(--ease-out-quint);
-  }
-  .swatch:hover .swatch-face::after {
-    transform: translateX(70%);
-  }
 }
 
 /* ── Scroll entrances: fire once (useRevealOnce), off for reduced motion ── */
@@ -473,5 +422,163 @@ html.lenis body {
         height: auto;
       }
     }
+  }
+}
+
+/* ── Home · process: the setting-out line fills with --progress (set from the scroll position) ── */
+.process-fill {
+  transform: scaleY(var(--progress, 0));
+}
+.process-marker {
+  top: calc(var(--progress, 0) * 100%);
+}
+.process-art [data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease-in-out-strong);
+}
+.process-art [data-pop] {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out-quint) 600ms;
+}
+.process-stage[data-lit] .process-art [data-draw] {
+  stroke-dashoffset: 0;
+}
+.process-stage[data-lit] .process-art [data-pop] {
+  opacity: 1;
+}
+.process-stage > div {
+  transition: opacity 400ms var(--ease-out-quint);
+}
+.process-stage:not([data-lit]) > div {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-art [data-draw] {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .process-art [data-pop] {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* ── Home · decisions: the active layer comes forward and moves; the rest dims ── */
+.decision-art [data-layer] {
+  opacity: 0.22;
+  transition: opacity 400ms var(--ease-out-quint);
+}
+.decision-art [data-layer][data-on] {
+  opacity: 1;
+}
+/* The samples only exist for their own decision: dimmed, they would float over the roof. */
+.decision-art [data-layer='materials']:not([data-on]) {
+  opacity: 0;
+}
+.decision-body {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-out-quint);
+}
+.decision-body--open {
+  grid-template-rows: 1fr;
+}
+.decision-house {
+  transition: transform 600ms var(--ease-out-quint);
+}
+.decision-art:has([data-layer='level'][data-on]) .decision-house {
+  transform: translateY(-18px);
+}
+.decision-swatch--cal {
+  fill: #f3eee6;
+}
+.decision-swatch--laterite {
+  fill: #b4532a;
+}
+.decision-swatch--madeira {
+  fill: #a9784e;
+}
+.decision-swatch--betao {
+  fill: #a8a399;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-layer='soil'][data-on] .decision-probe {
+    animation: decision-drill 1.4s var(--ease-in-out-strong) both;
+  }
+  [data-layer='sun'][data-on] .decision-sun {
+    transform-box: view-box;
+    transform-origin: 300px 236px;
+    animation: decision-sun 1.6s var(--ease-out-quint) both;
+  }
+  [data-layer='water'][data-on] .decision-rain {
+    animation: decision-rain 900ms linear infinite;
+  }
+  [data-layer='water'][data-on] .decision-flow {
+    animation: decision-flow 1s linear infinite;
+  }
+  [data-layer='materials'][data-on] .decision-swatches rect {
+    animation: decision-pop 500ms var(--ease-out-quint) both;
+  }
+  [data-layer='materials'][data-on] .decision-swatches g:nth-child(2) rect {
+    animation-delay: 70ms;
+  }
+  [data-layer='materials'][data-on] .decision-swatches g:nth-child(3) rect {
+    animation-delay: 130ms;
+  }
+  [data-layer='materials'][data-on] .decision-swatches g:nth-child(4) rect {
+    animation-delay: 180ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decision-house,
+  .decision-art [data-layer],
+  .decision-body {
+    transition: none;
+  }
+}
+@keyframes decision-drill {
+  from {
+    transform: translateY(-160px);
+  }
+}
+@keyframes decision-sun {
+  from {
+    transform: rotate(-60deg);
+  }
+}
+@keyframes decision-rain {
+  from {
+    transform: translateY(-14px);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(14px);
+    opacity: 1;
+  }
+}
+@keyframes decision-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes decision-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ── Home · partner belt: slides left forever, pauses on hover, still with reduced motion ── */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-belt {
+    animation: logo-belt 60s linear infinite;
+  }
+  .logo-belt:hover {
+    animation-play-state: paused;
+  }
+}
+@keyframes logo-belt {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
   }
 }

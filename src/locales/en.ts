@@ -9,13 +9,10 @@ export const en: SiteCopy = {
   header: {
     homeLabel: 'Soleira, back to top',
     languageLabel: 'Language',
-    navLabel: 'Sections',
-    nav: { build: 'The build', showcase: 'Your home', services: 'Services', quote: 'Quote' },
     skipToContent: 'Skip the animation and go to services',
-    cta: 'Get a quote',
   },
   intro: {
-    eyebrow: 'Soleira · house builders',
+    eyebrow: 'Soleira · building and civil works',
   },
   phases: {
     terrain: {
@@ -85,106 +82,8 @@ export const en: SiteCopy = {
     staticNote: 'Reduced motion: the house is shown as still images that change with the options.',
     stillAlt: 'The finished house seen from the front and side, with the chosen facade, light and view.',
   },
-  services: {
-    kicker: 'Services',
-    title: 'From the plot to the keys, or just the part you need.',
-    intro: 'You can hire us for the whole build or for a single stage. Either way, you deal with the same person from start to finish.',
-    items: [
-      {
-        title: 'New houses',
-        body: 'From the foundation to handing over the keys, with one team and one schedule per site. Reinforced concrete and masonry, finished the way you choose.',
-      },
-      {
-        title: 'Renovation',
-        body: 'Kitchens, bathrooms, facades or the whole house. We look behind the walls first, so the quote doesn’t change halfway through.',
-      },
-      {
-        title: 'Design and permits',
-        body: 'Architecture, engineering and the permit process with the municipality, followed by the people who will then build it.',
-      },
-      {
-        title: 'Site supervision',
-        body: 'Already have a contractor? We follow the build for you: concrete and rebar quality, measurements, deadlines and a record of every stage.',
-      },
-    ],
-  },
-  process: {
-    kicker: 'How we work',
-    title: 'Five steps, always in the same order.',
-    steps: [
-      { title: 'Talk', body: 'We listen to what you need, visit the plot and talk about budget openly.' },
-      { title: 'Design', body: 'We design the house with you and handle engineering and permits.' },
-      { title: 'Fixed quote', body: 'One price per part of the build, with what is included and what is not.' },
-      { title: 'Build', body: 'Our own team, a supervision visit every week and photos of every stage.' },
-      { title: 'Handover', body: 'Final inspection with you, the keys, and the build’s guarantees in writing.' },
-    ],
-  },
   works: {
-    kicker: 'Example projects',
-    title: 'Three concepts from the same model.',
-    intro: 'There are no projects to show yet: Soleira is a fictional brand. These images come from this page’s 3D model, with other finishes, light and angles.',
-    badge: 'Concept',
-    note: 'Images rendered from the model. These are not real buildings.',
     coverAlt: 'The finished house from the model, with garden, pool and boundary wall, in the late-afternoon light.',
-    items: [
-      {
-        title: 'Laterite house',
-        body: 'A facade in the colour of red earth, a timber screen and a glazed balcony over the entrance.',
-        alt: 'Concept: the two-storey house with a laterite facade, seen from the front in the afternoon light.',
-      },
-      {
-        title: 'The house at night',
-        body: 'Interior lights on and the pool lit, seen from the back garden.',
-        alt: 'Concept: the house at night seen from the back, with lit windows and the pool glowing.',
-      },
-      {
-        title: 'Concrete volumes',
-        body: 'A concrete facade, seen from above to read the flat roof, the garden and the deck.',
-        alt: 'Concept: the house with a concrete facade seen from above, with the roof, garden and pool.',
-      },
-    ],
-  },
-  materials: {
-    kicker: 'Materials',
-    title: 'Four materials, chosen for the climate.',
-    intro: 'We use few materials and use them well. These four stand up to sun, damp and heavy rain.',
-    items: [
-      { id: 'cal', title: 'Lime', body: 'Lime render and paint on the facades. It reflects the sun and lets the wall breathe.' },
-      { id: 'laterite', title: 'Laterite', body: 'The colour of red earth, in thresholds, tiles and walls.' },
-      { id: 'madeira', title: 'Timber', body: 'Screens, doors and decks, treated for sun and damp.' },
-      { id: 'betao', title: 'Concrete', body: 'Exposed slabs, canopies and columns, with careful formwork.' },
-    ],
-  },
-  quote: {
-    kicker: 'Quote',
-    title: 'Tell us what you want to build.',
-    intro: 'Tell us the type of project and where it is. Before we talk numbers, we call to ask the right questions.',
-    demoNotice: 'Demo form: nothing is sent or stored.',
-    fields: {
-      name: 'Name',
-      email: 'Email',
-      phone: 'Phone',
-      optional: 'optional',
-      projectType: 'Type of project',
-      projectTypes: ['New house', 'Renovation', 'Design and permits', 'Site supervision'],
-      location: 'Site location',
-      message: 'Message',
-      messagePlaceholder: 'Plot, number of bedrooms, timing, anything that matters to you.',
-    },
-    submit: 'Send request',
-    required: 'Please fill in this field.',
-    sentTitle: 'Request simulated.',
-    sentBody: 'This is a demo: your details never left this screen and nobody will receive them.',
-    sendAnother: 'Back to the form',
-  },
-  footer: {
-    tagline: 'House building, stage by stage.',
-    contactsLabel: 'Contacts (fictional)',
-    email: 'ola@soleira.example',
-    phone: '+244 000 000 000',
-    address: 'Talatona, Luanda',
-    contactsNote: 'Address, phone and email made up for the demo.',
-    disclaimer: 'A concept project from Rafael Pilartes’s portfolio. Soleira does not exist: the brand, projects and contacts are fictional.',
   },
   pages: pagesEn,
 }

@@ -51,8 +51,13 @@ export const useHomeViewModel = () => {
 
   // The shared header reads the build progress from here.
   useEffect(() => {
-    headerStateStore.set({ activePhaseIndex, showProgress: animated && inPhases, solid: !animated || !inPhases })
-  }, [activePhaseIndex, animated, inPhases])
+    headerStateStore.set({
+      activePhaseIndex,
+      showProgress: animated && inPhases,
+      solid: !animated || !inPhases,
+      showFloatingContact: !animated || (!inPhases && !sceneActive),
+    })
+  }, [activePhaseIndex, animated, inPhases, sceneActive])
   useEffect(() => () => headerStateStore.set(DEFAULT_HEADER_STATE), [])
 
   const phases = useMemo<PhaseViewModel[]>(

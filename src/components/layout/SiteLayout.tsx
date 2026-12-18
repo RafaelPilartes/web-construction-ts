@@ -47,7 +47,7 @@ export function SiteLayout() {
       <div id="top" aria-hidden="true" className="absolute top-0" />
       <Outlet />
       <SiteFooter />
-      <WhatsAppButton visible={!isHome || !headerState.showProgress} />
+      <WhatsAppButton visible={!isHome || headerState.showFloatingContact} />
     </PageTransitionProvider>
   )
 }

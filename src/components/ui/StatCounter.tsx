@@ -1,7 +1,7 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocale } from '../../hooks/useLocale'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { gsap, useGSAP } from '../../services/gsapSetup'
+import { gsap } from '../../services/gsapSetup'
 
 interface StatCounterProps {
   value: number
@@ -19,24 +19,38 @@ export function StatCounter({ value, suffix = '', className = '' }: StatCounterP
   const ref = useRef<HTMLSpanElement>(null)
   const format = (number: number) => new Intl.NumberFormat(locale === 'pt' ? 'pt-PT' : 'en-GB').format(Math.round(number))
 
-  useGSAP(
-    () => {
-      const element = ref.current
-      if (!element || reducedMotion) return
-      const counter = { value: 0 }
-      element.textContent = format(0)
-      gsap.to(counter, {
-        value,
-        duration: 1.6,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-        onUpdate: () => {
-          element.textContent = format(counter.value)
-        },
-      })
-    },
-    { dependencies: [value, locale, reducedMotion], revertOnUpdate: true },
-  )
+  // An IntersectionObserver rather than a ScrollTrigger: counters can sit below pinned sections created later,
+  // which would shift a ScrollTrigger's start.
+  useEffect(() => {
+    const element = ref.current
+    if (!element || reducedMotion) return
+    const counter = { value: 0 }
+    element.textContent = format(0)
+    let tween: gsap.core.Tween | undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        tween = gsap.to(counter, {
+          value,
+          duration: 1.6,
+          ease: 'power2.out',
+          onUpdate: () => {
+            element.textContent = format(counter.value)
+          },
+        })
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      tween?.kill()
+      element.textContent = format(value)
+    }
+    // format depends only on locale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, locale, reducedMotion])
 
   return (
     <span className={`tabular-nums ${className}`}>

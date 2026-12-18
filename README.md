@@ -1,12 +1,51 @@
 # Soleira · web-construction-ts
 
-UI Lab project: the website of a **fictional** house builder. Interface only, no backend.
-A single fixed three.js scene sits behind the page. Scrolling (scrubbed) builds a contemporary two-storey house
-in six stops, from the marked plot to the inside of the living room. "A tua casa" then turns the same model into an
-interactive object, and content sections follow.
+UI Lab project: the full website of a **fictional** building and civil-works company in Angola (houses and buildings,
+roads and paving, public works, water wells and sanitation, renovations, site supervision). Interface only, no backend.
+On the home page a single fixed three.js scene sits behind the page. Scrolling (scrubbed) builds a contemporary
+two-storey house in six stops, from the marked plot to the inside of the living room. "A tua casa" then turns the same
+model into an interactive object, and content sections follow. Seven more pages cover the rest of the company.
 
-> Phase 2 is done: the new house and setting, "A tua casa", and the content sections. Section block layouts are in
-> `docs/sections.md`.
+> Phase 3 is done: routes, the inner pages, a typed content layer, the redrawn process and "decisions" sections, and a
+> real quote form. Phase 2 section layouts are in `docs/sections.md`.
+
+## Pages (react-router)
+
+| Path | Page |
+|---|---|
+| `/` | Home: the 3D build, "A tua casa", services, process, works strip, decisions on the plot, numbers and partners, call to action |
+| `/servicos` | Services overview |
+| `/servicos/:slug` | One page per service: what it includes, how it is done, related works, FAQ, other services |
+| `/obras` | Portfolio with filters by type and province (kept in the URL: `?tipo=&provincia=`) and a clickable map of Angola |
+| `/obras/:slug` | One page per work: cover with the title cut into it, fact sheet, challenge and solution, before/after slider, gallery with a viewer, location on the map, next work |
+| `/sobre` | History timeline, founder's message, values, team, licences and certifications, site safety, press |
+| `/parceiros` | Wall of (fictional) client and supplier logos, drawn in code |
+| `/carreiras` | What we offer and open positions |
+| `/contactos` | Quote form, direct contacts, illustrated map, FAQ (`?tipo=<service>#pedido` preselects the type of work) |
+
+- **Opening:** it lives in the shared layout (`SiteLayout`), so it plays once per full page load and never on in-site
+  navigation. On the home page it follows the 3D loading; on any other page it only draws the logo.
+- **Page transitions (`PageTransitionProvider`, `TransitionLink`):** a curtain in the opening's colour rises, the page
+  swaps and jumps to the top while hidden, then the curtain lifts off the top. Back/forward and reduced motion skip it.
+- **Smooth scrolling:** the home page keeps its own Lenis (tied to the 3D); the other pages get one from the layout.
+
+## Content (`src/content/`)
+
+Everything the company says lives in typed data files, so the site can be moved to a real company (the plan is the
+family business of the author's father) without touching components:
+
+| File | What |
+|---|---|
+| `company.ts` | Name, contacts, numbers, timeline, values, licences and certifications, founder's message, safety |
+| `services.ts` | The six services: texts, what each includes, process steps, figures, photo |
+| `projects.ts` | The works: type, province, year, headline figure, fact sheet, challenge and solution, photos, before/after pair |
+| `people.ts` | Team, partners, FAQ, job openings, press |
+| `pagePhotos.ts` | Photos that open the inner pages |
+| `provinces.ts` | Angola's 21 provinces and their capitals (real geography) |
+
+Types are in `src/types/content/`. Every visible string is `{ pt, en }`. Every invented record carries `demo: true`:
+search for it to find what still needs real data. The interface text (labels, headings, buttons) stays in
+`src/locales/pages.pt.ts` and `pages.en.ts`.
 
 ## Stack
 
@@ -31,6 +70,8 @@ The capture scripts need the dev server running and Google Chrome installed (the
 | `npm run capture:door -- <url>` | The walk through the front door |
 | `npm run capture:walkthrough -- <url>` | Short desktop video, plus the page with the 3D module slow and blocked |
 | `npm run check:reduced-motion -- <outDir>` | Full-page screenshots with `prefers-reduced-motion: reduce` |
+| `npm run capture:pages -- <url> <outDir>` | Every inner page, scrolled through and captured whole, at 1440 px and 390 px (`--only=/obras,/sobre`) |
+| `npm run photos` | Downloads the photos in `scripts/photo-sources.json` and gives them the shared grade |
 
 ## How the page works
 
@@ -93,12 +134,22 @@ The house is grouped by level (ground, upper, roof) for the exploded view. All s
 5. Roof and parapets; interiors, lawn, pool, boundary wall, garden and gates.
 6. Walk up to the door, which opens; step into the living room as the lamps come on.
 
-## Content sections
+## Home content sections
 
-Services (4) · process (5 steps, with a line that draws in and steps that land on it) · three example projects,
-clearly labelled as concepts, with images rendered from the scene · material samples (CSS textures that lift and
-catch a sweep of light on hover) · a visual-only quote form that validates, then says nothing was sent · a footer with
-fictional contacts and the concept-project notice. There are no invented figures, clients or testimonials.
+- **Services:** the six services as a ruled grid, each a link to its page.
+- **Process:** a setting-out line runs down the section and fills with the scroll, with the Soleira doorway riding its
+  tip. Each of the five stages lights up when the marker reaches it, and its own line drawing draws itself
+  (`components/home/ProcessIllustration.tsx`). The progress is read from the section position, not from a
+  ScrollTrigger, so the pins above and below cannot shift it.
+- **Works strip:** the featured works, pinned and sliding sideways, after the house cover flies in.
+- **Decisions on the plot:** a cross-section of a plot (sun path, house on its slab, soil layers). Five decisions
+  (soil test, orientation, drainage, slab level, materials) each bring their layer forward and animate it.
+- **Numbers and partners:** six counters that run up once, then a slow belt of partner logos.
+- **Call to action:** quote form, WhatsApp and phone.
+
+Shapes used with care across the site: a small card cut into the corner of a photo with concave fillets
+(`CornerTab`, `.corner-tab`), chamfered corners like a drawing title block (`.cut-corner`), and two-column grids whose
+right column drops by a course.
 
 Micro-interactions follow the Emil Kowalski skills:
 
@@ -118,15 +169,16 @@ All of it is switched off by `prefers-reduced-motion`.
   letter by letter in "A tua casa", using GSAP SplitText with `autoSplit`. Split elements are keyed by their text, so a
   language switch remounts them cleanly.
 - **Colour per section (`useContentMotion`):** the page background and ink fade between themes as sections arrive:
-  cal → areia → grafite (works) → cal → laterite (quote). With reduced motion, each section keeps its own colours
+  cal → areia → grafite (works) → cal → areia → laterite. With reduced motion, each section keeps its own colours
   instead.
 - **Image across sections:** the finished house leaves the process section and lands, larger, as the cover of the
   works strip. It uses GSAP Flip with two images sharing `data-flip-id`, so React never has to move a DOM node. It
   flies back if you scroll up.
 - **Works strip:** pinned and moving sideways with the scroll. The images drift inside their frames and a progress line
   fills underneath. With reduced motion (or no WebGL) it is a plain grid.
-- **Cards (`useTiltCards`):** work cards and material samples lean towards the pointer and carry a glare. Fine
-  pointers only.
+- **Cards (`useTiltCards`):** work and service cards lean towards the pointer and carry a glare. Fine pointers only.
+- **Inner pages (`usePageMotion`):** the same entrances, title reveals and card tilt; the About timeline rolls its big
+  year as you read; counters run up once; the before/after handle nudges once to show it moves.
 - **Buttons and links:** press feedback, nav links with an underline that grows, a "Pedir orçamento" button whose
   arrow steps forward, and a language switch with a sliding indicator.
 
@@ -136,15 +188,16 @@ Check scripts: `capture:intro`, `capture:motion` (Flip, strip and hover) and `ch
 
 ```
 src/
-├── components/   React UI (header, stop sections, rail, stage, showcase, content sections, footer)
-├── constants/    phases, house and site layout, camera keyframes, orbit limits, colours, finishes
+├── components/   React UI: layout/ (shell, header, footer, transitions), home/, about/, contact/, ui/ (shared blocks)
+├── constants/    routes, phases, house and site layout, camera keyframes, orbit limits, colours, Angola outline
+├── content/      the company's content (see above)
 ├── hooks/        media queries, Lenis, ScrollTrigger drivers, orbit controls, reveals, locale
 ├── locales/      pt.ts (default) and en.ts
-├── pages/        HomePage, CapturePage (scene-only views for the image captures)
+├── pages/        one file per route, plus CapturePage (scene-only views for the image captures)
 ├── scene/        everything three.js: canvas, environment, lights, director, timeline, effects, parts/
 ├── services/     locale storage, scene progress and showcase stores, WebGL and device detection, GSAP setup
 ├── types/        *.type.ts and *.interface.ts, one per file
-└── viewmodels/   home, showcase and quote form view models
+└── viewmodels/   home, showcase and contact form view models
 ```
 
 Code, files and names are in English. Visible text is in Portuguese (Angola/Portugal) by default, with English in
@@ -192,8 +245,10 @@ palette of a building site in the late afternoon.
 
 ## Rules this project follows
 
-- There are no invented figures, clients or testimonials shown as real. The example projects are labelled as concepts,
-  and the contacts are marked as fictional: the email uses the reserved `.example` domain and the phone number is all zeros.
+- The company is fictional, and the site says so: years, figures, works, people, partners, licences and press are
+  invented but plausible, marked `demo: true` in the data, and covered by the concept-project notice in the footer.
+  Licence cards carry a "DEMO" stamp. No real brands, clients or people are named. Contacts are zeros and the
+  reserved `.example` domain. Photos are free-licence stock and say they do not show these works.
 - Nothing is copied from the reference layouts in `ui-lab/references/research.md`.
 - `img2threejs` and `reanimate` are not used.
 

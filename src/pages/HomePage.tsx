@@ -1,12 +1,13 @@
-import { MaterialsSection } from '../components/MaterialsSection'
 import { PhaseRail } from '../components/PhaseRail'
 import { PhaseSection } from '../components/PhaseSection'
-import { ProcessSection } from '../components/ProcessSection'
-import { QuoteSection } from '../components/QuoteSection'
 import { SceneStage } from '../components/SceneStage'
-import { ServicesSection } from '../components/ServicesSection'
 import { ShowcaseSection } from '../components/ShowcaseSection'
 import { WorksSection } from '../components/WorksSection'
+import { DecisionsSection } from '../components/home/DecisionsSection'
+import { HomeCtaSection } from '../components/home/HomeCtaSection'
+import { HomeServicesSection } from '../components/home/HomeServicesSection'
+import { NumbersSection } from '../components/home/NumbersSection'
+import { ProcessSection } from '../components/home/ProcessSection'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useHomeViewModel } from '../viewmodels/useHomeViewModel'
 
@@ -44,11 +45,12 @@ export function HomePage() {
         </div>
         <ShowcaseSection copy={copy.showcase} animated={animated} sectionRef={viewModel.showcaseRef} />
         <div ref={viewModel.contentRef} className="content-themed relative">
-          <ServicesSection copy={copy.services} />
-          <ProcessSection copy={copy.process} coverAlt={copy.works.coverAlt} />
-          <WorksSection copy={copy.works} coverAlt={copy.works.coverAlt} animated={animated} />
-          <MaterialsSection copy={copy.materials} />
-          <QuoteSection copy={copy.quote} />
+          <HomeServicesSection />
+          <ProcessSection coverAlt={copy.works.coverAlt} />
+          <WorksSection coverAlt={copy.works.coverAlt} animated={animated} />
+          <DecisionsSection />
+          <NumbersSection />
+          <HomeCtaSection />
         </div>
       </main>
     </>

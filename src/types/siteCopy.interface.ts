@@ -22,10 +22,7 @@ export interface SiteCopy {
   header: {
     homeLabel: string
     languageLabel: string
-    navLabel: string
-    nav: { build: string; showcase: string; services: string; quote: string }
     skipToContent: string
-    cta: string
   }
   intro: {
     eyebrow: string
@@ -58,42 +55,9 @@ export interface SiteCopy {
     staticNote: string
     stillAlt: string
   }
-  services: SectionHeading & { items: TitledText[] }
-  process: SectionHeading & { steps: TitledText[] }
-  works: SectionHeading & {
-    badge: string
-    note: string
+  works: {
+    /** Alt text of the 3D house image that flies from the process section into the works strip. */
     coverAlt: string
-    items: (TitledText & { alt: string })[]
-  }
-  materials: SectionHeading & { items: (TitledText & { id: 'cal' | 'laterite' | 'madeira' | 'betao' })[] }
-  quote: SectionHeading & {
-    demoNotice: string
-    fields: {
-      name: string
-      email: string
-      phone: string
-      optional: string
-      projectType: string
-      projectTypes: string[]
-      location: string
-      message: string
-      messagePlaceholder: string
-    }
-    submit: string
-    required: string
-    sentTitle: string
-    sentBody: string
-    sendAnother: string
-  }
-  footer: {
-    tagline: string
-    contactsLabel: string
-    email: string
-    phone: string
-    address: string
-    contactsNote: string
-    disclaimer: string
   }
   pages: PagesCopy
 }

@@ -84,7 +84,7 @@ export function SiteFooter() {
 
       <div className="mx-auto mt-16 flex max-w-7xl flex-col gap-6 border-t border-cal/15 pt-6 md:flex-row md:items-start md:justify-between">
         <p className="max-w-2xl text-pretty text-sm leading-relaxed text-cal/60">{footer.disclaimer}</p>
-        <div className="flex shrink-0 items-center gap-5 text-sm">
+        <div className="flex shrink-0 flex-wrap items-center gap-5 text-sm">
           <ul className="flex gap-4" aria-label={footer.followTitle}>
             {COMPANY.social.map((item) => (
               <li key={item.label}>
@@ -94,7 +94,7 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => scrollToId('top')} className="press-feedback rounded-full border border-cal/20 px-3.5 py-2 text-cal/80 hover-fine:text-cal">
+          <button type="button" onClick={() => scrollToId('top')} className="press-feedback whitespace-nowrap rounded-full border border-cal/20 px-3.5 py-2 text-cal/80 hover-fine:text-cal">
             {footer.backToTop} ↑
           </button>
         </div>
