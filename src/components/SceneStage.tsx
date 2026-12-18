@@ -2,9 +2,16 @@ import { lazy, Suspense, useState } from 'react'
 import type { DeviceTier } from '../types/deviceTier.type'
 import type { SceneLayout } from '../types/sceneLayout.type'
 import { posterPath } from '../constants/stills.constant'
+import { reportSceneLoad } from '../services/sceneLoadingService'
 import { SceneErrorBoundary } from './SceneErrorBoundary'
 
-const ConstructionScene = lazy(() => import('../scene/ConstructionScene'))
+const ConstructionScene = lazy(() => {
+  reportSceneLoad('downloading')
+  return import('../scene/ConstructionScene').then((module) => {
+    reportSceneLoad('downloaded')
+    return module
+  })
+})
 
 interface SceneStageProps {
   layout: SceneLayout
@@ -25,6 +32,7 @@ export function SceneStage({ layout, tier, posterAlt, loadingLabel, showPoster =
 
   const handleReady = () => {
     setReady(true)
+    reportSceneLoad('ready')
     onReady?.()
   }
 
@@ -40,7 +48,10 @@ export function SceneStage({ layout, tier, posterAlt, loadingLabel, showPoster =
           </p>
         </div>
       )}
-      <SceneErrorBoundary fallback={null} onError={() => setFailed(true)}>
+      <SceneErrorBoundary fallback={null} onError={() => {
+          setFailed(true)
+          reportSceneLoad('failed')
+        }}>
         <Suspense fallback={null}>
           <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
             <ConstructionScene layout={layout} tier={tier} onReady={handleReady} centered={centered} active={active} />

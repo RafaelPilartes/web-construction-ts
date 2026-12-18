@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { useCallback, useMemo, useRef } from 'react'
 import { PCFShadowMap } from 'three'
 import { CAMERA_PATHS } from '../constants/cameraKeyframes.constant'
+import { reportSceneLoad } from '../services/sceneLoadingService'
 import type { DeviceTier } from '../types/deviceTier.type'
 import type { SceneLayout } from '../types/sceneLayout.type'
 import { cameraStateFrom } from './buildConstructionTimeline'
@@ -38,6 +39,7 @@ export default function ConstructionScene({ layout, tier, onReady, centered = fa
         gl={{ antialias: true, powerPreference: 'high-performance', toneMappingExposure: 0.95 }}
         camera={{ fov: firstStop.fov, near: 0.1, far: 600, position: firstStop.position }}
         aria-hidden="true"
+        onCreated={() => reportSceneLoad('context')}
       >
         <SceneEnvironment />
         <SceneLights />
