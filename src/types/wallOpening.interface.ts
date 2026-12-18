@@ -4,5 +4,5 @@ export interface WallOpening {
   width: number
   bottom: number
   top: number
-  kind: 'window' | 'door' | 'passage'
+  kind: 'window' | 'door' | 'passage' | 'garage'
 }

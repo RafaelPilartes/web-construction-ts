@@ -1,35 +1,53 @@
 import type { Ref } from 'react'
 import type { Group } from 'three'
-import {
-  BEAM_HEIGHT,
-  COLUMN_SIZE,
-  FLOOR_LEVEL,
-  PARTITION_X,
-  WALL_HEIGHT,
-  WALL_LINE_X,
-  WALL_LINE_Z,
-} from '../../constants/houseLayout.constant'
+import { BEAM_DEPTH, COLUMN_SIZE } from '../../constants/houseLayout.constant'
+import type { Footprint } from '../../types/footprint.interface'
 import { MATERIALS } from '../materials'
 import { Block } from './Block'
 
-const BEAM_Y = FLOOR_LEVEL + WALL_HEIGHT + BEAM_HEIGHT / 2
-const BEAM_WIDTH = 0.26
+interface BeamsProps {
+  ref: Ref<Group>
+  name: string
+  footprints: Footprint[]
+  /** Extra beams across the footprint, as x positions. */
+  crossX?: number[]
+  /** Underside of the slab the beams carry. */
+  topY: number
+}
 
-const BEAMS: { x: number; z: number; length: number; alongZ: boolean }[] = [
-  { x: 0, z: WALL_LINE_Z, length: WALL_LINE_X * 2 + COLUMN_SIZE, alongZ: false },
-  { x: 0, z: -WALL_LINE_Z, length: WALL_LINE_X * 2 + COLUMN_SIZE, alongZ: false },
-  { x: -WALL_LINE_X, z: 0, length: WALL_LINE_Z * 2, alongZ: true },
-  { x: WALL_LINE_X, z: 0, length: WALL_LINE_Z * 2, alongZ: true },
-  { x: PARTITION_X, z: 0, length: WALL_LINE_Z * 2, alongZ: true },
-]
+interface BeamSpan {
+  key: string
+  x: number
+  z: number
+  length: number
+  alongZ: boolean
+}
 
-/** Each child group points its local X along the beam, so scaling X extends it from the middle. */
-export function Beams({ ref }: { ref: Ref<Group> }) {
+const WIDTH = 0.26
+
+/** Downstand beams under a slab. Each child points its local X along the beam and scales from the middle. */
+export function Beams({ ref, name, footprints, crossX = [], topY }: BeamsProps) {
+  const inset = COLUMN_SIZE / 2
+  const spans: BeamSpan[] = footprints.flatMap((footprint, index) => {
+    const width = footprint.maxX - footprint.minX
+    const depth = footprint.maxZ - footprint.minZ
+    const midX = (footprint.minX + footprint.maxX) / 2
+    const midZ = (footprint.minZ + footprint.maxZ) / 2
+    return [
+      { key: `${index}-front`, x: midX, z: footprint.maxZ - inset, length: width, alongZ: false },
+      { key: `${index}-back`, x: midX, z: footprint.minZ + inset, length: width, alongZ: false },
+      { key: `${index}-left`, x: footprint.minX + inset, z: midZ, length: depth, alongZ: true },
+      { key: `${index}-right`, x: footprint.maxX - inset, z: midZ, length: depth, alongZ: true },
+      ...crossX
+        .filter((x) => x > footprint.minX && x < footprint.maxX)
+        .map((x) => ({ key: `${index}-cross-${x}`, x, z: midZ, length: depth, alongZ: true })),
+    ]
+  })
   return (
-    <group ref={ref} name="beams">
-      {BEAMS.map((beam) => (
-        <group key={`${beam.x},${beam.z}`} position={[beam.x, BEAM_Y, beam.z]} rotation={[0, beam.alongZ ? Math.PI / 2 : 0, 0]}>
-          <Block size={[beam.length, BEAM_HEIGHT, BEAM_WIDTH]} material={MATERIALS.structure} castShadow />
+    <group ref={ref} name={name}>
+      {spans.map((span) => (
+        <group key={span.key} position={[span.x, topY - BEAM_DEPTH / 2, span.z]} rotation={[0, span.alongZ ? Math.PI / 2 : 0, 0]}>
+          <Block size={[span.length, BEAM_DEPTH, WIDTH]} material={MATERIALS.concrete} castShadow />
         </group>
       ))}
     </group>

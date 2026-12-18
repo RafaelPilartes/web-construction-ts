@@ -1,84 +1,195 @@
+import type { Footprint } from '../types/footprint.interface'
 import type { WallDefinition } from '../types/wallDefinition.interface'
 
-/** All measurements in metres. The house faces +z; ground level is y = 0. */
+/**
+ * Contemporary two-storey house. All measurements in metres.
+ * The street is towards +z, the back garden and pool towards -z. Ground level is y = 0.
+ */
 export const FLOOR_LEVEL = 0.35
-export const WALL_HEIGHT = 2.6
-export const BEAM_HEIGHT = 0.3
-export const STOREY_HEIGHT = WALL_HEIGHT + BEAM_HEIGHT
-export const WALL_THICKNESS = 0.2
+export const SLAB_THICKNESS = 0.25
+export const STOREY_HEIGHT = 3.2
+export const WALL_HEIGHT = STOREY_HEIGHT - SLAB_THICKNESS
+export const UPPER_FLOOR_LEVEL = FLOOR_LEVEL + STOREY_HEIGHT
+/** Top of the roof slab. */
+export const ROOF_LEVEL = UPPER_FLOOR_LEVEL + STOREY_HEIGHT
+export const PARAPET_HEIGHT = 0.55
+export const WALL_THICKNESS = 0.22
 export const COLUMN_SIZE = 0.3
+export const BEAM_DEPTH = 0.3
 
-/** Outer faces of the house. */
-export const HALF_WIDTH = 5
-export const HALF_DEPTH = 3.5
+/** Outer faces of each volume. */
+export const GROUND_FOOTPRINT: Footprint = { minX: -6, maxX: 3, minZ: -4.5, maxZ: 4.5 }
+export const GARAGE_FOOTPRINT: Footprint = { minX: 3, maxX: 8, minZ: -1.5, maxZ: 4.5 }
+/** The upper floor cantilevers one metre over the side garden. */
+export const UPPER_FOOTPRINT: Footprint = { minX: -7, maxX: 3, minZ: -4.5, maxZ: 4.5 }
 
-/** Wall centre lines. */
-export const WALL_LINE_X = HALF_WIDTH - WALL_THICKNESS / 2
-export const WALL_LINE_Z = HALF_DEPTH - WALL_THICKNESS / 2
+const HALF_WALL = WALL_THICKNESS / 2
+const FRONT_LINE = GROUND_FOOTPRINT.maxZ - HALF_WALL
+const BACK_LINE = GROUND_FOOTPRINT.minZ + HALF_WALL
+const INNER_FRONT = FRONT_LINE - HALF_WALL
+const INNER_BACK = BACK_LINE + HALF_WALL
 
-export const PARTITION_X = 1.6
+export const GROUND_PARTITION_X = 0.25
+export const UPPER_PARTITION_X = -2.4
 
 export const DOOR_CENTER_X = -1
-export const DOOR_WIDTH = 1
-export const DOOR_HEIGHT = 2.2
-
-export const WINDOW_SILL = 0.9
-export const WINDOW_HEAD = 2.2
+export const DOOR_WIDTH = 1.1
+export const DOOR_HEIGHT = 2.6
+export const FRONT_WALL_Z = FRONT_LINE
 
 export const WALLS: WallDefinition[] = [
+  // Ground floor
   {
-    id: 'front',
-    start: [-HALF_WIDTH, WALL_LINE_Z],
-    end: [HALF_WIDTH, WALL_LINE_Z],
+    id: 'ground-front',
+    level: 'ground',
+    start: [GROUND_FOOTPRINT.minX, FRONT_LINE],
+    end: [GROUND_FOOTPRINT.maxX, FRONT_LINE],
     openings: [
-      { offset: 1.6, width: 1.4, bottom: WINDOW_SILL, top: WINDOW_HEAD, kind: 'window' },
-      { offset: DOOR_CENTER_X + HALF_WIDTH, width: DOOR_WIDTH, bottom: 0, top: DOOR_HEIGHT, kind: 'door' },
-      { offset: 8, width: 2, bottom: WINDOW_SILL, top: WINDOW_HEAD, kind: 'window' },
+      { offset: 1.9, width: 2.2, bottom: 0.9, top: 2.5, kind: 'window' },
+      { offset: DOOR_CENTER_X - GROUND_FOOTPRINT.minX, width: DOOR_WIDTH, bottom: 0, top: DOOR_HEIGHT, kind: 'door' },
+      { offset: 7.65, width: 1.5, bottom: 1, top: 2.4, kind: 'window' },
     ],
   },
   {
-    id: 'back',
-    start: [-HALF_WIDTH, -WALL_LINE_Z],
-    end: [HALF_WIDTH, -WALL_LINE_Z],
+    id: 'ground-back',
+    level: 'ground',
+    start: [GROUND_FOOTPRINT.minX, BACK_LINE],
+    end: [GROUND_FOOTPRINT.maxX, BACK_LINE],
     openings: [
-      { offset: 3, width: 2.6, bottom: 0.75, top: WINDOW_HEAD, kind: 'window' },
-      { offset: 8.2, width: 1.2, bottom: WINDOW_SILL, top: WINDOW_HEAD, kind: 'window' },
+      { offset: 3, width: 4.6, bottom: 0, top: 2.6, kind: 'window' },
+      { offset: 7.65, width: 1.5, bottom: 0.9, top: 2.4, kind: 'window' },
     ],
   },
   {
-    id: 'left',
-    start: [-WALL_LINE_X, -WALL_LINE_Z + WALL_THICKNESS / 2],
-    end: [-WALL_LINE_X, WALL_LINE_Z - WALL_THICKNESS / 2],
-    openings: [{ offset: 3.5, width: 1.6, bottom: WINDOW_SILL, top: WINDOW_HEAD, kind: 'window' }],
+    id: 'ground-left',
+    level: 'ground',
+    start: [GROUND_FOOTPRINT.minX + HALF_WALL, INNER_BACK],
+    end: [GROUND_FOOTPRINT.minX + HALF_WALL, INNER_FRONT],
+    openings: [{ offset: 2.3, width: 2.8, bottom: 0.45, top: 2.6, kind: 'window' }],
   },
   {
-    id: 'right',
-    start: [WALL_LINE_X, -WALL_LINE_Z + WALL_THICKNESS / 2],
-    end: [WALL_LINE_X, WALL_LINE_Z - WALL_THICKNESS / 2],
-    openings: [{ offset: 3.3, width: 1.2, bottom: WINDOW_SILL, top: WINDOW_HEAD, kind: 'window' }],
+    id: 'ground-right',
+    level: 'ground',
+    start: [GROUND_FOOTPRINT.maxX - HALF_WALL, INNER_BACK],
+    end: [GROUND_FOOTPRINT.maxX - HALF_WALL, INNER_FRONT],
+    openings: [],
   },
   {
-    id: 'partition',
-    start: [PARTITION_X, -WALL_LINE_Z + WALL_THICKNESS / 2],
-    end: [PARTITION_X, WALL_LINE_Z - WALL_THICKNESS / 2],
-    openings: [{ offset: 1.2, width: 0.9, bottom: 0, top: 2.1, kind: 'passage' }],
+    id: 'ground-partition',
+    level: 'ground',
+    partition: true,
+    start: [GROUND_PARTITION_X, INNER_BACK],
+    end: [GROUND_PARTITION_X, INNER_FRONT],
+    openings: [{ offset: 3.8, width: 2.6, bottom: 0, top: 2.6, kind: 'passage' }],
+  },
+  // Garage
+  {
+    id: 'garage-front',
+    level: 'ground',
+    start: [GARAGE_FOOTPRINT.minX, FRONT_LINE],
+    end: [GARAGE_FOOTPRINT.maxX, FRONT_LINE],
+    openings: [{ offset: 2.5, width: 4, bottom: 0, top: 2.5, kind: 'garage' }],
+  },
+  {
+    id: 'garage-right',
+    level: 'ground',
+    start: [GARAGE_FOOTPRINT.maxX - HALF_WALL, GARAGE_FOOTPRINT.minZ + WALL_THICKNESS],
+    end: [GARAGE_FOOTPRINT.maxX - HALF_WALL, INNER_FRONT],
+    openings: [{ offset: 2.8, width: 1, bottom: 1.4, top: 2.2, kind: 'window' }],
+  },
+  {
+    id: 'garage-back',
+    level: 'ground',
+    start: [GARAGE_FOOTPRINT.minX, GARAGE_FOOTPRINT.minZ + HALF_WALL],
+    end: [GARAGE_FOOTPRINT.maxX, GARAGE_FOOTPRINT.minZ + HALF_WALL],
+    openings: [],
+  },
+  // Upper floor
+  {
+    id: 'upper-front',
+    level: 'upper',
+    start: [UPPER_FOOTPRINT.minX, FRONT_LINE],
+    end: [UPPER_FOOTPRINT.maxX, FRONT_LINE],
+    openings: [
+      { offset: 2.5, width: 3.8, bottom: 0, top: 2.6, kind: 'window' },
+      { offset: 7.4, width: 3.6, bottom: 0.5, top: 2.6, kind: 'window' },
+    ],
+  },
+  {
+    id: 'upper-back',
+    level: 'upper',
+    start: [UPPER_FOOTPRINT.minX, BACK_LINE],
+    end: [UPPER_FOOTPRINT.maxX, BACK_LINE],
+    openings: [
+      { offset: 2.5, width: 2.6, bottom: 0.9, top: 2.5, kind: 'window' },
+      { offset: 7.6, width: 2.4, bottom: 0.9, top: 2.5, kind: 'window' },
+    ],
+  },
+  {
+    id: 'upper-left',
+    level: 'upper',
+    start: [UPPER_FOOTPRINT.minX + HALF_WALL, INNER_BACK],
+    end: [UPPER_FOOTPRINT.minX + HALF_WALL, INNER_FRONT],
+    openings: [{ offset: 4.28, width: 3.2, bottom: 0.9, top: 2.5, kind: 'window' }],
+  },
+  {
+    id: 'upper-right',
+    level: 'upper',
+    start: [UPPER_FOOTPRINT.maxX - HALF_WALL, INNER_BACK],
+    end: [UPPER_FOOTPRINT.maxX - HALF_WALL, INNER_FRONT],
+    openings: [{ offset: 4.28, width: 1.6, bottom: 1, top: 2.3, kind: 'window' }],
+  },
+  {
+    id: 'upper-partition',
+    level: 'upper',
+    partition: true,
+    start: [UPPER_PARTITION_X, INNER_BACK],
+    end: [UPPER_PARTITION_X, INNER_FRONT],
+    openings: [{ offset: 7.1, width: 0.9, bottom: 0, top: 2.3, kind: 'passage' }],
   },
 ]
 
-export const COLUMN_POSITIONS: [number, number][] = [
-  [-WALL_LINE_X, -WALL_LINE_Z],
-  [-WALL_LINE_X, WALL_LINE_Z],
-  [WALL_LINE_X, -WALL_LINE_Z],
-  [WALL_LINE_X, WALL_LINE_Z],
-  [PARTITION_X, -WALL_LINE_Z],
-  [PARTITION_X, WALL_LINE_Z],
+const COLUMN_INSET = COLUMN_SIZE / 2
+
+export const GROUND_COLUMNS: [number, number][] = [
+  [GROUND_FOOTPRINT.minX + COLUMN_INSET, GROUND_FOOTPRINT.minZ + COLUMN_INSET],
+  [GROUND_FOOTPRINT.minX + COLUMN_INSET, GROUND_FOOTPRINT.maxZ - COLUMN_INSET],
+  [-2.4, GROUND_FOOTPRINT.maxZ - COLUMN_INSET],
+  [GROUND_PARTITION_X, GROUND_FOOTPRINT.minZ + COLUMN_INSET],
+  [GROUND_PARTITION_X, GROUND_FOOTPRINT.maxZ - COLUMN_INSET],
+  [GROUND_FOOTPRINT.maxX - COLUMN_INSET, GROUND_FOOTPRINT.minZ + COLUMN_INSET],
+  [GROUND_FOOTPRINT.maxX - COLUMN_INSET, GROUND_FOOTPRINT.maxZ - COLUMN_INSET],
+  [GARAGE_FOOTPRINT.maxX - COLUMN_INSET, GARAGE_FOOTPRINT.minZ + COLUMN_INSET],
+  [GARAGE_FOOTPRINT.maxX - COLUMN_INSET, GARAGE_FOOTPRINT.maxZ - COLUMN_INSET],
 ]
 
-export const ROOF_OVERHANG = 0.55
-export const ROOF_RISE = 1.5
-export const ROOF_THICKNESS = 0.16
+export const UPPER_COLUMNS: [number, number][] = [
+  [UPPER_FOOTPRINT.minX + COLUMN_INSET, UPPER_FOOTPRINT.minZ + COLUMN_INSET],
+  [UPPER_FOOTPRINT.minX + COLUMN_INSET, UPPER_FOOTPRINT.maxZ - COLUMN_INSET],
+  [UPPER_PARTITION_X, UPPER_FOOTPRINT.minZ + COLUMN_INSET],
+  [UPPER_PARTITION_X, UPPER_FOOTPRINT.maxZ - COLUMN_INSET],
+  [UPPER_FOOTPRINT.maxX - COLUMN_INSET, UPPER_FOOTPRINT.minZ + COLUMN_INSET],
+  [UPPER_FOOTPRINT.maxX - COLUMN_INSET, UPPER_FOOTPRINT.maxZ - COLUMN_INSET],
+]
 
-/** Model base (the "board" the maquette sits on). */
-export const BASE_WIDTH = 20
-export const BASE_DEPTH = 15
-export const BASE_HEIGHT = 0.6
+/** Balcony slab in front of the upper bedroom, and the concrete canopy over the entrance. */
+export const BALCONY_FOOTPRINT: Footprint = { minX: -7, maxX: -2.4, minZ: 4.5, maxZ: 6 }
+export const CANOPY_FOOTPRINT: Footprint = { minX: -2.4, maxX: 0.9, minZ: 4.5, maxZ: 6.9 }
+/** Timber screen (brise) in front of the upper right window. */
+export const SCREEN_SPAN = { minX: -1.7, maxX: 2.7, z: 4.78 }
+
+/** Plot, boundary wall and garden. */
+export const PLOT: Footprint = { minX: -13, maxX: 13, minZ: -11, maxZ: 9 }
+export const BOUNDARY_WALL_HEIGHT = 1.7
+export const PEDESTRIAN_GATE = { minX: -1.7, maxX: -0.3 }
+export const VEHICLE_GATE = { minX: 3.1, maxX: 7.7 }
+export const POOL: Footprint = { minX: -5.6, maxX: 0.6, minZ: -8.7, maxZ: -5.9 }
+export const DECK: Footprint = { minX: -8.4, maxX: 1.6, minZ: -9.6, maxZ: -4.5 }
+
+/** Living room (ground floor, left of the partition). */
+export const LIVING_ROOM: Footprint = {
+  minX: GROUND_FOOTPRINT.minX + WALL_THICKNESS,
+  maxX: GROUND_PARTITION_X - HALF_WALL,
+  minZ: INNER_BACK,
+  maxZ: INNER_FRONT,
+}
