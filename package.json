@@ -13,7 +13,8 @@
     "capture:review": "node scripts/capture-review.mjs",
     "capture:door": "node scripts/capture-door-pass.mjs",
     "capture:walkthrough": "node scripts/record-walkthrough.mjs",
-    "check:reduced-motion": "node scripts/check-reduced-motion.mjs"
+    "check:reduced-motion": "node scripts/check-reduced-motion.mjs",
+    "capture:showcase": "node scripts/capture-showcase.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
