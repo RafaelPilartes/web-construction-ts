@@ -28,7 +28,7 @@ export const SERVICES: Service[] = [
       { value: '9', label: l('edifícios de habitação', 'residential blocks') },
       { value: '5 anos', label: l('de garantia estrutural', 'structural warranty') },
     ],
-    photo: photo('house-palms', 'Moradia branca de dois pisos entre palmeiras e cactos.', 'White two-storey house among palm trees and cacti.'),
+    photo: photo('apartments-luanda', 'Prédios de habitação de oito pisos em Luanda, vistos de cima.', 'Eight-storey residential blocks in Luanda, seen from above.'),
   },
   {
     slug: 'estradas-e-pavimentacao',
@@ -104,7 +104,7 @@ export const SERVICES: Service[] = [
       { value: '186', label: l('furos de água abertos', 'boreholes drilled') },
       { value: '64 km', label: l('de redes de água e esgotos', 'of water and sewer mains') },
     ],
-    photo: photo('borehole-rig', 'Uma menina com um balde ao lado de uma sonda de perfuração ao fim da tarde.', 'A girl holding a bucket next to a drilling rig in the late afternoon.'),
+    photo: photo('water-tanks', 'Reservatórios de água sobre uma estrutura elevada, em terra seca, ao fim da tarde.', 'Water tanks on a raised stand over dry ground, in the late afternoon.'),
   },
   {
     slug: 'remodelacoes',

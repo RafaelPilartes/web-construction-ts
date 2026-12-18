@@ -31,15 +31,13 @@ The still images in `public/stills/` and the concept images in `public/works/` a
 
 ## Photographs (`public/photos/`)
 
-Free photos under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed). Each one was downloaded through the Unsplash API (so the download is counted) and given the same warm, matte grade by `scripts/process-photos.mjs` (`npm run photos`). The people, places and works they show have nothing to do with Soleira: in the site they illustrate fictional projects. The founder portrait is a placeholder, to be swapped for a real photo (`public/photos/founder-*.webp`).
+Free photos under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed). Each one was downloaded through the Unsplash API (so the download is counted) and given the same warm, matte grade by `scripts/process-photos.mjs` (`npm run photos`). The people, places and works they show have nothing to do with Soleira: in the site they illustrate fictional projects. They were chosen to read as Angola or Southern Africa (architecture, light, vegetation, red earth), and none shows an identifiable child. The founder portrait is a placeholder, to be swapped for a real photo (`public/photos/founder-*.webp`).
 
 | File | Photographer | Source |
 |---|---|---|
 | `founder` | [Dotun S.](https://unsplash.com/@thesaged) | https://unsplash.com/photos/_4X8tCh1uZY |
-| `house-palms` | [Zac Cain](https://unsplash.com/@zaccain) | https://unsplash.com/photos/4ETshgrhbJw |
 | `slab-sand` | [Glenov Brankovic](https://unsplash.com/@glenovbrankovic) | https://unsplash.com/photos/k3Xa8xH2TPY |
 | `roof-workers` | [David Geneugelijk](https://unsplash.com/@davidgeneugelijk) | https://unsplash.com/photos/d4j5hns6sj8 |
-| `apartments-colour` | [Brandon Griggs](https://unsplash.com/@paralitik) | https://unsplash.com/photos/wR11KBaB86U |
 | `tower-crane` | [Billy Freeman](https://unsplash.com/@billyfreeman) | https://unsplash.com/photos/V38rMuljw2Y |
 | `rebar-deck` | [Toni Reed](https://unsplash.com/@trfotos) | https://unsplash.com/photos/dSjrv4w1g1Q |
 | `road-new` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/-KAoVUNv9W0 |
@@ -50,8 +48,6 @@ Free photos under the [Unsplash License](https://unsplash.com/license) (free for
 | `street-roller` | [Michael Evans](https://unsplash.com/@michaeevansphotography) | https://unsplash.com/photos/_P-hKe5H_o4 |
 | `street-paving` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/4DmYfVEpOXo |
 | `street-dirt` | [Melissa Askew](https://unsplash.com/@melissaaskew) | https://unsplash.com/photos/1D6d4KiNTmg |
-| `borehole-rig` | [Richard Nyoni](https://unsplash.com/@richard_nyoni) | https://unsplash.com/photos/S85c-8-Iyhk |
-| `handpump` | [Andrew Itaga](https://unsplash.com/@and73w) | https://unsplash.com/photos/e0N0tpl26EU |
 | `road-dirt-green` | [Alfred Quartey](https://unsplash.com/@aquartey_) | https://unsplash.com/photos/b0XNErgo9OY |
 | `pipes-trench` | [Roman Pentin](https://unsplash.com/@romanenko29061983) | https://unsplash.com/photos/T5QT2bmiD4E |
 | `pipe-welding` | [Selim Arda Eryilmaz](https://unsplash.com/@selimarda6006) | https://unsplash.com/photos/XYeCKHcZNz8 |
@@ -71,6 +67,10 @@ Free photos under the [Unsplash License](https://unsplash.com/license) (free for
 | `villas-tree` | [Lukas Tennie](https://unsplash.com/@luk10) | https://unsplash.com/photos/d6DtdiBxBVc |
 | `road-truck-curve` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/wVb74uyGWlk |
 | `road-seal` | [Tom Shamberger](https://unsplash.com/@tshamberger) | https://unsplash.com/photos/0HtMQTjbCdw |
+| `house-brick` | [Divaris Shirichena](https://unsplash.com/@divaris) | https://unsplash.com/photos/UQBm9-Fj0nA |
+| `apartments-luanda` | [Hermenegildo Sebastião](https://unsplash.com/@legrandpapa) | https://unsplash.com/photos/glhVDncQmhE |
+| `water-tanks` | [Nicolaas Swart](https://unsplash.com/@njs_rsa) | https://unsplash.com/photos/9vM2KHXwzlA |
+| `water-tower` | [Karabo Mdluli](https://unsplash.com/@kxrabo) | https://unsplash.com/photos/9h4nXXCCF-k |
 
 ## Map
 
