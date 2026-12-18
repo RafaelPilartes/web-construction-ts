@@ -16,15 +16,19 @@ import { revealDelay } from '../services/revealStyle'
 import type { Partner } from '../types/content/people.interface'
 
 /**
- * Wall of logos. Tiles are not all the same size: every fourth one spans two columns, like a bigger stone set
- * into a wall. Hovering (or focusing) a tile flips it to show the sector and since when.
+ * Wall of logos. Tiles are not all the same size: some span two columns, like bigger stones set into a wall. Hovering (or focusing) a tile flips it to show the sector and since when.
  */
 function LogoWall({ partners, sinceLabel }: { partners: Partner[]; sinceLabel: (year: number) => string }) {
   const t = useLocalized()
+  // Enough wide tiles (two columns each) to close the last row of a four-column wall: 6 logos → 2, 8 → 4.
+  const wideCount = (4 - (partners.length % 4)) % 4 || 4
+  const step = partners.length / wideCount
+  // Every other wide tile moves to the end of its stretch, so they alternate left and right.
+  const wideIndexes = new Set(Array.from({ length: wideCount }, (_, index) => Math.round(index * step + (index % 2 ? step - 1 : 0))))
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    <ul className="grid grid-flow-dense grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {partners.map((partner, index) => {
-        const wide = index % 5 === 0
+        const wide = wideIndexes.has(index)
         return (
           <li key={partner.id} data-reveal style={revealDelay((index % 4) * 50)} className={wide ? 'col-span-2' : ''}>
             <div tabIndex={0} className="logo-tile group relative grid h-36 place-items-center overflow-hidden rounded-[1.25rem] bg-(--theme-panel) px-6 outline-none focus-visible:ring-2 focus-visible:ring-laterite md:h-44">

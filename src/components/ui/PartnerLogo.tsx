@@ -3,7 +3,7 @@ import type { PartnerLogoId } from '../../types/content/people.interface'
 
 /**
  * Logos of the fictional partners, drawn for this project (none is a real brand). Each one is a small mark and
- * a wordmark on a 220 × 64 box, in currentColor, so the wall reads as one set and follows the theme.
+ * a wordmark on a 250 × 64 box, in currentColor, so the wall reads as one set and follows the theme.
  */
 const MARKS: Record<PartnerLogoId, { mark: ReactNode; word: string; sub?: string; font?: 'wide' | 'mono' | 'tight' }> = {
   planalto: {
@@ -154,9 +154,9 @@ export function PartnerLogo({ id, label, className = '' }: { id: PartnerLogoId; 
   const logo = MARKS[id]
   const font = FONTS[logo.font ?? 'default']
   return (
-    <svg viewBox="0 0 230 64" role="img" aria-label={label} className={className}>
+    <svg viewBox="0 0 250 64" role="img" aria-label={label} className={className}>
       <g>{logo.mark}</g>
-      <text x="66" y={logo.sub ? 32 : 40} fill="currentColor" style={{ ...font, fontSize: logo.word.length > 10 ? 20 : 24 }}>
+      <text x="66" y={logo.sub ? 32 : 40} fill="currentColor" style={{ ...font, fontSize: logo.font === 'wide' ? 19 : logo.word.length > 10 ? 20 : 24 }}>
         {logo.word}
       </text>
       {logo.sub && (

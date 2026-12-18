@@ -68,15 +68,15 @@ export function AngolaMap({ title, counts = {}, selected = null, onSelect, pin, 
           if (count === 0) {
             return <circle key={province.id} cx={x} cy={y} r="2.4" fill="#4a4741" opacity="0.45" />
           }
-          const radius = 7 + Math.min(count, 4) * 2
+          const radius = 9 + Math.min(count, 4) * 2
           const dot = (
             <g>
               {isSelected && <circle cx={x} cy={y} r={radius + 7} fill="none" stroke="#edb45e" strokeWidth="3" />}
               <circle cx={x} cy={y} r={radius} fill={isSelected ? '#1f1e1b' : '#b4532a'} />
-              <text x={x} y={y + 4} textAnchor="middle" className="fill-[#f3eee6] font-mono text-[11px] font-medium">
+              <text x={x} y={y + 5} textAnchor="middle" className="fill-[#f3eee6] font-mono text-[14px] font-medium">
                 {count}
               </text>
-              <text x={x + radius + 6} y={y + 4} className={`font-mono text-[11px] uppercase tracking-[0.08em] ${isSelected ? 'fill-[#1f1e1b]' : 'fill-[#4a4741]'}`}>
+              <text x={x + radius + 6} y={y + 5} className={`font-mono text-[14px] uppercase tracking-[0.04em] ${isSelected ? 'fill-[#1f1e1b]' : 'fill-[#4a4741]'}`}>
                 {province.name}
               </text>
             </g>
@@ -112,7 +112,7 @@ export function AngolaMap({ title, counts = {}, selected = null, onSelect, pin, 
               fill="#1f1e1b"
             />
             <circle cx={pinPoint.x} cy={pinPoint.y - 19} r="4" fill="#edb45e" />
-            <text x={pinPoint.x + 16} y={pinPoint.y - 18} className="fill-[#1f1e1b] font-mono text-[12px] font-medium uppercase tracking-[0.08em]">
+            <text x={pinPoint.x + 16} y={pinPoint.y - 18} className="fill-[#1f1e1b] font-mono text-[15px] font-medium uppercase tracking-[0.06em]">
               {pin.label}
             </text>
           </g>

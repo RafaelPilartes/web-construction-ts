@@ -93,7 +93,7 @@ function ServiceView({ service }: { service: Service }) {
                 key={item}
                 data-reveal
                 style={revealDelay(index * 50)}
-                className="cut-corner flex min-h-28 flex-col justify-between gap-6 rounded-bl-2xl rounded-br-2xl rounded-tl-2xl bg-(--theme-panel) p-5 [--cut:1.4rem]"
+                className="cut-corner flex flex-row items-center gap-4 sm:min-h-28 sm:flex-col sm:items-start sm:justify-between sm:gap-6 rounded-bl-2xl rounded-br-2xl rounded-tl-2xl bg-(--theme-panel) p-5 [--cut:1.4rem]"
               >
                 <span className="font-mono text-[0.7rem] tabular-nums text-(--theme-accent)">{pad(index + 1)}</span>
                 <span className="flex items-start gap-2.5 text-[1.05rem] leading-snug text-(--theme-ink)">
