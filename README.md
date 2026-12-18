@@ -142,7 +142,9 @@ The house is grouped by level (ground, upper, roof) for the exploded view. All s
 
 ## Home content sections
 
-- **Services:** the six services as a ruled grid, each a link to its page.
+- **Services:** six cards with a chamfered corner and a big outlined number. Hovering (or focusing) a card raises
+  a photo of that kind of work from the bottom and turns the text to lime; on touch screens the photo is always there.
+  The cards rise and unmask in a stagger that follows the grid.
 - **Process:** a setting-out line runs down the section and fills with the scroll, with the Soleira doorway riding its
   tip. Each of the five stages lights up when the marker reaches it, and its own line drawing draws itself
   (`components/home/ProcessIllustration.tsx`). The progress is read from the section position, not from a

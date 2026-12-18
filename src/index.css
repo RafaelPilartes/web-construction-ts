@@ -908,3 +908,141 @@ html.lenis body {
 .site-header[data-tone='dark'] .header-chip [aria-pressed='false'] {
   color: rgba(243, 238, 230, 0.7);
 }
+
+/* ── Home · service cards: a photo of the work rises behind the text on hover ── */
+.service-card {
+  position: relative;
+  display: flex;
+  min-height: 23rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--theme-panel);
+  clip-path: polygon(0 0, calc(100% - 2.25rem) 0, 100% 2.25rem, 100% 100%, 0 100%);
+  isolation: isolate;
+}
+.service-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 620ms var(--ease-in-out-strong);
+}
+.service-card__photo img {
+  transform: scale(1.12);
+  transition: transform 900ms var(--ease-out-quint);
+}
+/* A shade from the bottom, so the lime text stays readable on any photo. */
+.service-card__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 20, 18, 0.88) 8%, rgba(20, 20, 18, 0.35) 55%, rgba(20, 20, 18, 0.15));
+}
+.service-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+.service-card__number {
+  font-family: var(--font-sans);
+  font-stretch: 118%;
+  font-weight: 760;
+  font-size: 4rem;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--theme-accent);
+  transition: -webkit-text-stroke-color 300ms var(--ease-out-quint);
+}
+.service-card__icon,
+.service-card__ink {
+  color: var(--theme-ink);
+  transition: color 300ms var(--ease-out-quint);
+}
+.service-card__soft {
+  color: var(--theme-soft);
+  transition: color 300ms var(--ease-out-quint);
+}
+.service-card__arrow {
+  background: var(--theme-panel);
+  color: var(--theme-ink);
+  transition:
+    transform 300ms var(--ease-out-quint),
+    background-color 300ms var(--ease-out-quint),
+    color 300ms var(--ease-out-quint);
+}
+.service-card:focus-visible {
+  outline: none;
+}
+.service-card:focus-visible .service-card__arrow {
+  outline: 2px solid var(--color-laterite);
+  outline-offset: 2px;
+}
+
+/* The revealed state: on hover and keyboard focus with a fine pointer, and always on touch screens. */
+@media (hover: hover) and (pointer: fine) {
+  .service-card:is(:hover, :focus-visible) .service-card__photo {
+    clip-path: inset(0 0 0 0);
+  }
+  .service-card:is(:hover, :focus-visible) .service-card__photo img {
+    transform: scale(1);
+  }
+  .service-card:is(:hover, :focus-visible) :is(.service-card__ink, .service-card__icon) {
+    color: var(--color-cal);
+  }
+  .service-card:is(:hover, :focus-visible) .service-card__soft {
+    color: rgba(243, 238, 230, 0.8);
+  }
+  .service-card:is(:hover, :focus-visible) .service-card__number {
+    -webkit-text-stroke-color: var(--color-luz);
+  }
+  .service-card:is(:hover, :focus-visible) .service-card__arrow {
+    transform: rotate(-12deg);
+    background: var(--theme-ink);
+    color: var(--theme-bg);
+  }
+}
+@media (hover: none) {
+  .service-card__photo {
+    clip-path: none;
+  }
+  .service-card__photo img {
+    transform: none;
+  }
+  .service-card :is(.service-card__ink, .service-card__icon) {
+    color: var(--color-cal);
+  }
+  .service-card .service-card__soft {
+    color: rgba(243, 238, 230, 0.82);
+  }
+  .service-card .service-card__number {
+    -webkit-text-stroke-color: var(--color-luz);
+  }
+  .service-card {
+    min-height: 20rem;
+  }
+}
+
+/* Staggered entrance: each card rises and unmasks from the bottom (delays follow the grid). */
+@media (prefers-reduced-motion: no-preference) {
+  .service-card-wrap[data-reveal] {
+    opacity: 1;
+    transform: translateY(48px);
+    clip-path: inset(22% 0 0 0 round 1.75rem);
+    transition:
+      transform 900ms var(--ease-out-quint),
+      clip-path 900ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .service-card-wrap[data-reveal][data-visible] {
+    transform: none;
+    clip-path: inset(0 0 0 0 round 1.75rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card__photo,
+  .service-card__photo img {
+    transition: none;
+  }
+}

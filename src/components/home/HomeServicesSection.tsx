@@ -6,53 +6,65 @@ import { revealDelay } from '../../services/revealStyle'
 import { ArrowIcon, ArrowUpRightIcon } from '../icons'
 import { SectionHeading } from '../SectionHeading'
 import { TransitionLink } from '../TransitionLink'
+import { CornerTab } from '../ui/CornerTab'
+import { Photo } from '../ui/Photo'
+import { RollLabel } from '../ui/RollLabel'
 import { ServiceIcon } from '../ui/ServiceIcon'
 
 const pad = (value: number) => String(value).padStart(2, '0')
-const STAGGER_MS = [0, 50, 90, 120, 145, 165]
 
-/** Six services as a ruled grid, each cell a link to its page. Keeps id="services" for the skip link. */
+/**
+ * The six services as cards with a chamfered corner and a big outlined number. Hovering a card raises a photo
+ * of that kind of work from the bottom and turns the text to lime; on touch screens the photo is always there.
+ * Cards rise and unmask in a stagger that follows the grid (column first, then row). The arrow sits in a tab cut
+ * into the corner. Keeps id="services" for the skip link.
+ */
 export function HomeServicesSection() {
   const { copy } = useLocale()
   const t = useLocalized()
   const text = copy.pages.home.services
   return (
-    <section id="services" data-theme="cal" aria-labelledby="services-title" className="scroll-mt-20 px-5 py-20 md:px-10 md:py-32">
+    <section id="services" data-theme="cal" aria-labelledby="services-title" className="scroll-mt-20 px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading id="services-title" copy={text} layout="split" />
-        <ul className="mt-12 grid border-t border-(--theme-line) md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id="services-title" copy={text} />
+          <TransitionLink to={ROUTES.services} className="roll-host press-feedback cta-arrow inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-(--theme-line) px-5 text-sm font-medium text-(--theme-ink) hover-fine:border-(--theme-ink)">
+            <RollLabel>{text.all}</RollLabel>
+            <ArrowIcon className="cta-arrow-icon size-4" />
+          </TransitionLink>
+        </div>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
           {SERVICES.map((service, index) => {
             const count = PROJECTS.filter((project) => project.category === service.slug).length
             return (
-              <li key={service.slug} data-reveal style={revealDelay(STAGGER_MS[index] ?? 0)} className="border-b border-(--theme-line) md:[&:nth-child(even)]:border-l lg:border-l lg:[&:nth-child(3n+1)]:border-l-0">
-                <TransitionLink to={serviceRoute(service.slug)} className="group flex h-full flex-col gap-6 py-8 transition-colors duration-200 md:px-8 hover-fine:bg-(--theme-panel)">
-                  <div className="flex items-start justify-between">
-                    <span className="text-(--theme-ink) transition-transform duration-300 ease-[var(--ease-out-quint)] hover-fine:group-hover:-translate-y-1">
-                      <ServiceIcon slug={service.slug} className="size-14" />
+              <li key={service.slug} data-reveal className="service-card-wrap" style={revealDelay((index % 3) * 90 + Math.floor(index / 3) * 140)}>
+                <TransitionLink to={serviceRoute(service.slug)} className="service-card group">
+                  <span className="service-card__photo" aria-hidden="true">
+                    <Photo photo={service.photo} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw" className="size-full object-cover" />
+                  </span>
+                  <span className="service-card__body">
+                    <span className="flex items-start justify-between">
+                      <span className="service-card__number" aria-hidden="true">
+                        {pad(index + 1)}
+                      </span>
+                      <ServiceIcon slug={service.slug} className="service-card__icon size-12" />
                     </span>
-                    <span className="font-mono text-xs tabular-nums text-(--theme-accent)">{pad(index + 1)}</span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-display text-[1.35rem] leading-tight text-(--theme-ink) md:text-[1.5rem]">{t(service.title)}</h3>
-                    <p className="mt-2 max-w-[26rem] text-pretty leading-relaxed text-(--theme-soft)">{t(service.short)}</p>
-                  </div>
-                  <div className="flex items-center justify-between font-mono text-[0.7rem] uppercase tracking-[0.1em] text-(--theme-soft)">
-                    {copy.pages.common.projectsCount(count)}
-                    <span className="grid size-9 place-items-center rounded-full border border-(--theme-line) text-(--theme-ink) transition-[transform,background-color,color] duration-200 hover-fine:group-hover:-rotate-12 hover-fine:group-hover:bg-(--theme-ink) hover-fine:group-hover:text-(--theme-bg)">
-                      <ArrowUpRightIcon />
+                    <span className="mt-auto block">
+                      <span className="service-card__ink block font-display text-[1.45rem] leading-tight md:text-[1.6rem]">{t(service.title)}</span>
+                      <span className="service-card__soft mt-2 block max-w-[24rem] text-pretty leading-relaxed">{t(service.short)}</span>
+                      <span className="service-card__soft mt-5 block pr-16 font-mono text-[0.7rem] uppercase tracking-[0.12em]">{copy.pages.common.projectsCount(count)}</span>
                     </span>
-                  </div>
+                  </span>
+                  <CornerTab position="bottom-right" className="[--tab-r:1.1rem]">
+                    <span className="service-card__arrow grid size-12 place-items-center rounded-full">
+                      <ArrowUpRightIcon className="size-5" />
+                    </span>
+                  </CornerTab>
                 </TransitionLink>
               </li>
             )
           })}
         </ul>
-        <TransitionLink to={ROUTES.services} className="cta-arrow mt-10 inline-flex items-center gap-2 font-medium text-(--theme-ink)">
-          <span className="link-underline">
-            <span>{text.all}</span>
-          </span>
-          <ArrowIcon className="cta-arrow-icon size-4" />
-        </TransitionLink>
       </div>
     </section>
   )
