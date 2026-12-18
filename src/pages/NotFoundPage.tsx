@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { RollLabel } from '../components/ui/RollLabel'
 import { TransitionLink } from '../components/TransitionLink'
 import { ArrowIcon } from '../components/icons'
 import { ROUTES } from '../constants/routes.constant'
@@ -26,8 +27,8 @@ export function NotFoundPage() {
           {text.title}
         </h1>
         <p data-reveal className="mt-5 text-(--theme-soft)">{text.body}</p>
-        <TransitionLink to={ROUTES.home} className="press-feedback cta-arrow mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-grafite px-6 font-medium text-cal">
-          {text.cta}
+        <TransitionLink to={ROUTES.home} className="roll-host press-feedback cta-arrow mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-grafite px-6 font-medium text-cal">
+          <RollLabel>{text.cta}</RollLabel>
           <ArrowIcon className="cta-arrow-icon size-4" />
         </TransitionLink>
       </div>

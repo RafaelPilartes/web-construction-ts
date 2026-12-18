@@ -1,4 +1,5 @@
 import { COMPANY } from '../../content'
+import { RollLabel } from '../ui/RollLabel'
 import { contactFormRoute } from '../../constants/routes.constant'
 import { useLocale } from '../../hooks/useLocale'
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from '../icons'
@@ -14,8 +15,8 @@ export function HomeCtaSection() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.3fr_1fr] md:items-end">
         <SectionHeading id="quote-title" copy={text} />
         <div data-reveal className="grid gap-3">
-          <TransitionLink to={contactFormRoute()} className="press-feedback cta-arrow flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-(--theme-cta) px-6 text-[1.1rem] font-medium text-(--theme-cta-ink)">
-            {text.primary}
+          <TransitionLink to={contactFormRoute()} className="roll-host press-feedback cta-arrow flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-(--theme-cta) px-6 text-[1.1rem] font-medium text-(--theme-cta-ink)">
+            <RollLabel>{text.primary}</RollLabel>
             <ArrowIcon className="cta-arrow-icon size-5" />
           </TransitionLink>
           <a href={COMPANY.contacts.whatsapp.href} target="_blank" rel="noreferrer" className="press-feedback flex min-h-14 items-center gap-3 rounded-2xl border border-(--theme-line) px-6 font-medium text-(--theme-ink) hover-fine:bg-white/10">

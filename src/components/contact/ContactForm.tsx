@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { RollLabel } from '../ui/RollLabel'
 import { PROVINCES, SERVICES, provinceById, serviceBySlug } from '../../content'
 import { useLocale } from '../../hooks/useLocale'
 import { useLocalized } from '../../hooks/useLocalized'
@@ -318,9 +319,9 @@ export function ContactForm({ initialService }: { initialService: string | null 
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="press-feedback cta-arrow inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-laterite px-7 font-medium text-cal hover-fine:bg-laterite-deep disabled:opacity-70"
+          className="roll-host press-feedback cta-arrow inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-laterite px-7 font-medium text-cal hover-fine:bg-laterite-deep disabled:opacity-70"
         >
-          {status === 'sending' ? form.sending : form.submit}
+          {status === 'sending' ? form.sending : <RollLabel>{form.submit}</RollLabel>}
           {status === 'sending' ? <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-cal/40 border-t-cal" /> : <ArrowIcon className="cta-arrow-icon size-4" />}
         </button>
       </div>

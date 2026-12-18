@@ -1,4 +1,5 @@
 import { COMPANY } from '../../content'
+import { RollLabel } from './RollLabel'
 import { contactFormRoute } from '../../constants/routes.constant'
 import { useLocale } from '../../hooks/useLocale'
 import type { ServiceSlug } from '../../types/content/service.interface'
@@ -29,9 +30,9 @@ export function CtaBand({ title, body, button, service }: CtaBandProps) {
         <div data-reveal className="flex flex-wrap gap-3 md:justify-end">
           <TransitionLink
             to={contactFormRoute(service)}
-            className="press-feedback cta-arrow inline-flex min-h-12 items-center gap-2 rounded-full bg-(--theme-cta) px-6 font-medium text-(--theme-cta-ink)"
+            className="roll-host press-feedback cta-arrow inline-flex min-h-12 items-center gap-2 rounded-full bg-(--theme-cta) px-6 font-medium text-(--theme-cta-ink)"
           >
-            {button}
+            <RollLabel>{button}</RollLabel>
             <ArrowIcon className="cta-arrow-icon size-4" />
           </TransitionLink>
           <a

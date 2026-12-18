@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { RollLabel } from '../components/ui/RollLabel'
 import { ArrowIcon } from '../components/icons'
 import { TransitionLink } from '../components/TransitionLink'
 import { CornerTab } from '../components/ui/CornerTab'
@@ -110,8 +111,8 @@ export function PartnersPage() {
               {text.ctaBody}
             </p>
           </div>
-          <TransitionLink to={ROUTES.contact} className="press-feedback cta-arrow inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-(--theme-cta) px-6 font-medium text-(--theme-cta-ink) md:self-auto">
-            {text.ctaButton}
+          <TransitionLink to={ROUTES.contact} className="roll-host press-feedback cta-arrow inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-(--theme-cta) px-6 font-medium text-(--theme-cta-ink) md:self-auto">
+            <RollLabel>{text.ctaButton}</RollLabel>
             <ArrowIcon className="cta-arrow-icon size-4" />
           </TransitionLink>
         </div>

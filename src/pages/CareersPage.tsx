@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { RollLabel } from '../components/ui/RollLabel'
 import { ArrowIcon, CheckIcon, MailIcon, PinIcon } from '../components/icons'
 import { CornerTab } from '../components/ui/CornerTab'
 import { Kicker } from '../components/ui/Kicker'
@@ -87,8 +88,8 @@ export function CareersPage() {
                         ))}
                       </ul>
                     </div>
-                    <a href={mailto(text.applySubject(t(job.title)))} className="press-feedback cta-arrow inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-grafite px-6 font-medium text-cal md:self-end">
-                      {text.apply}
+                    <a href={mailto(text.applySubject(t(job.title)))} className="roll-host press-feedback cta-arrow inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-grafite px-6 font-medium text-cal md:self-end">
+                      <RollLabel>{text.apply}</RollLabel>
                       <ArrowIcon className="cta-arrow-icon size-4" />
                     </a>
                   </div>
