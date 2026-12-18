@@ -2,7 +2,7 @@
 
 ## 3D models
 
-No third-party 3D assets. The house, furniture, trees and setting-out marks are all modelled in code
+No third-party 3D assets. The house, furniture, trees, palms, street and neighbours are all modelled in code
 (`src/scene/parts/`) by this project.
 
 ## Fonts
@@ -25,4 +25,4 @@ No third-party 3D assets. The house, furniture, trees and setting-out marks are 
 
 ## Images
 
-The still images in `public/stills/` are renders of this project's own scene.
+The still images in `public/stills/` and the concept images in `public/works/` are renders of this project’s own scene. The environment map for reflections is three.js’s `RoomEnvironment` (MIT), generated at runtime.
