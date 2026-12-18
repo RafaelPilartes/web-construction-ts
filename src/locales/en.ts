@@ -1,3 +1,4 @@
+import { pagesEn } from './pages.en'
 import type { SiteCopy } from '../types/siteCopy.interface'
 
 export const en: SiteCopy = {
@@ -185,4 +186,5 @@ export const en: SiteCopy = {
     contactsNote: 'Address, phone and email made up for the demo.',
     disclaimer: 'A concept project from Rafael Pilartes’s portfolio. Soleira does not exist: the brand, projects and contacts are fictional.',
   },
+  pages: pagesEn,
 }

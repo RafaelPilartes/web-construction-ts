@@ -1,4 +1,3 @@
-import { IntroOverlay } from '../components/IntroOverlay'
 import { MaterialsSection } from '../components/MaterialsSection'
 import { PhaseRail } from '../components/PhaseRail'
 import { PhaseSection } from '../components/PhaseSection'
@@ -7,26 +6,17 @@ import { QuoteSection } from '../components/QuoteSection'
 import { SceneStage } from '../components/SceneStage'
 import { ServicesSection } from '../components/ServicesSection'
 import { ShowcaseSection } from '../components/ShowcaseSection'
-import { SiteFooter } from '../components/SiteFooter'
-import { SiteHeader } from '../components/SiteHeader'
 import { WorksSection } from '../components/WorksSection'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { useHomeViewModel } from '../viewmodels/useHomeViewModel'
 
 export function HomePage() {
   const viewModel = useHomeViewModel()
   const { copy, animated } = viewModel
+  usePageTitle(copy.meta.title, true)
 
   return (
     <>
-      <IntroOverlay enabled={animated} loadingLabel={copy.scene.loading} progressLabel={copy.scene.progress} onDone={viewModel.finishIntro} />
-      <SiteHeader
-        copy={copy}
-        locale={viewModel.locale}
-        onLocaleChange={viewModel.setLocale}
-        activePhaseIndex={viewModel.activePhaseIndex}
-        showProgress={animated && viewModel.inPhases}
-        solid={!animated || !viewModel.inPhases}
-      />
       {animated && (
         <>
           <SceneStage
@@ -46,7 +36,7 @@ export function HomePage() {
           />
         </>
       )}
-      <main ref={viewModel.mainRef} id="top" className={`relative z-10 ${animated ? '' : 'pt-20 md:pt-24'}`}>
+      <main ref={viewModel.mainRef} id="conteudo" className={`relative z-10 ${animated ? '' : 'pt-20 md:pt-24'}`}>
         <div ref={viewModel.phasesRef}>
           {viewModel.phases.map((phase) => (
             <PhaseSection key={phase.id} phase={phase} eyebrow={copy.intro.eyebrow} phaseOf={copy.rail.phaseOf} animated={animated} />
@@ -61,7 +51,6 @@ export function HomePage() {
           <QuoteSection copy={copy.quote} />
         </div>
       </main>
-      <SiteFooter copy={copy.footer} />
     </>
   )
 }

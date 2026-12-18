@@ -277,3 +277,150 @@ html.lenis body {
     transition: none;
   }
 }
+
+/* ── Inner pages: each section wears a fixed theme (same values as SECTION_THEMES) ── */
+@layer components {
+  .theme-cal,
+  .theme-areia,
+  .theme-grafite,
+  .theme-laterite {
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+  }
+  .theme-cal {
+    --theme-bg: #f3eee6;
+    --theme-ink: #1f1e1b;
+    --theme-soft: #4a4741;
+    --theme-line: rgba(31, 30, 27, 0.15);
+    --theme-accent: #b4532a;
+    --theme-panel: rgba(227, 211, 188, 0.45);
+    --theme-cta: #1f1e1b;
+    --theme-cta-ink: #f3eee6;
+  }
+  .theme-areia {
+    --theme-bg: #e6d9c5;
+    --theme-ink: #1f1e1b;
+    --theme-soft: #4a4741;
+    --theme-line: rgba(31, 30, 27, 0.16);
+    --theme-accent: #8f3f1f;
+    --theme-panel: rgba(243, 238, 230, 0.6);
+    --theme-cta: #1f1e1b;
+    --theme-cta-ink: #f3eee6;
+  }
+  .theme-grafite {
+    --theme-bg: #1d1d1b;
+    --theme-ink: #f3eee6;
+    --theme-soft: rgba(243, 238, 230, 0.72);
+    --theme-line: rgba(243, 238, 230, 0.16);
+    --theme-accent: #edb45e;
+    --theme-panel: rgba(243, 238, 230, 0.06);
+    --theme-cta: #edb45e;
+    --theme-cta-ink: #1f1e1b;
+  }
+  .theme-laterite {
+    --theme-bg: #a9492a;
+    --theme-ink: #fbf6ef;
+    --theme-soft: rgba(251, 246, 239, 0.86);
+    --theme-line: rgba(255, 255, 255, 0.26);
+    --theme-accent: #f6d9a2;
+    --theme-panel: rgba(255, 255, 255, 0.1);
+    --theme-cta: #1f1e1b;
+    --theme-cta-ink: #f3eee6;
+  }
+
+  /* Current page in the header: the underline stays drawn. */
+  .link-underline.is-current > span {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+  }
+
+  /*
+   * A small card set into a corner of a bigger one. Two concave fillets (radial gradients in the tab colour)
+   * join it to the edges of the photo, so the corner reads as cut out. --tab-bg defaults to the section colour.
+   */
+  .corner-tab {
+    --tab-r: 1.25rem;
+    --tab-bg: var(--theme-bg);
+    position: absolute;
+    z-index: 2;
+    background: var(--tab-bg);
+  }
+  .corner-tab::before,
+  .corner-tab::after {
+    content: '';
+    position: absolute;
+    width: var(--tab-r);
+    height: var(--tab-r);
+    pointer-events: none;
+  }
+  .corner-tab--bottom-right {
+    right: 0;
+    bottom: 0;
+    border-top-left-radius: var(--tab-r);
+    padding: 0.75rem 0 0 0.75rem;
+  }
+  .corner-tab--bottom-right::before,
+  .corner-tab--bottom-right::after {
+    background: radial-gradient(circle at 0 0, transparent calc(var(--tab-r) - 0.5px), var(--tab-bg) var(--tab-r));
+  }
+  .corner-tab--bottom-right::before {
+    right: 0;
+    bottom: 100%;
+  }
+  .corner-tab--bottom-right::after {
+    right: 100%;
+    bottom: 0;
+  }
+  .corner-tab--bottom-left {
+    left: 0;
+    bottom: 0;
+    border-top-right-radius: var(--tab-r);
+    padding: 0.75rem 0.75rem 0 0;
+  }
+  .corner-tab--bottom-left::before,
+  .corner-tab--bottom-left::after {
+    background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - 0.5px), var(--tab-bg) var(--tab-r));
+  }
+  .corner-tab--bottom-left::before {
+    left: 0;
+    bottom: 100%;
+  }
+  .corner-tab--bottom-left::after {
+    left: 100%;
+    bottom: 0;
+  }
+  .corner-tab--top-left {
+    left: 0;
+    top: 0;
+    border-bottom-right-radius: var(--tab-r);
+    padding: 0 0.75rem 0.75rem 0;
+  }
+  .corner-tab--top-left::before,
+  .corner-tab--top-left::after {
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--tab-r) - 0.5px), var(--tab-bg) var(--tab-r));
+  }
+  .corner-tab--top-left::before {
+    left: 0;
+    top: 100%;
+  }
+  .corner-tab--top-left::after {
+    left: 100%;
+    top: 0;
+  }
+
+  /* Chamfered corner, like a cut steel plate or a drawing title block. */
+  .cut-corner {
+    clip-path: polygon(0 0, calc(100% - var(--cut, 1.25rem)) 0, 100% var(--cut, 1.25rem), 100% 100%, 0 100%);
+  }
+  .cut-corner-both {
+    clip-path: polygon(var(--cut, 1rem) 0, 100% 0, 100% calc(100% - var(--cut, 1rem)), calc(100% - var(--cut, 1rem)) 100%, 0 100%, 0 var(--cut, 1rem));
+  }
+
+  /* Faint drawing grid, like squared paper on a site table. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(var(--theme-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--theme-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

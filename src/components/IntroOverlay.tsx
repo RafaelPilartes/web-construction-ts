@@ -22,6 +22,8 @@ const INTERIOR_COLOR = '#262522'
 
 interface IntroOverlayProps {
   enabled: boolean
+  /** On the home page the opening follows the 3D loading. Elsewhere there is nothing to wait for. */
+  waitForScene: boolean
   loadingLabel: string
   progressLabel: string
   onDone: () => void
@@ -34,7 +36,7 @@ interface IntroOverlayProps {
  * grows to fill the screen and the page appears through it. About 2.3 s when the scene is already loaded,
  * up to HOLD_LIMIT_MS (plus the opening) while it is still loading.
  */
-export function IntroOverlay({ enabled, loadingLabel, progressLabel, onDone }: IntroOverlayProps) {
+export function IntroOverlay({ enabled, waitForScene, loadingLabel, progressLabel, onDone }: IntroOverlayProps) {
   const [visible] = useState(() => enabled)
   const [finished, setFinished] = useState(false)
   const [viewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }))
@@ -88,7 +90,7 @@ export function IntroOverlay({ enabled, loadingLabel, progressLabel, onDone }: I
 
       let logoDone = false
       let opened = false
-      const isLoaded = (stage: SceneLoadStage) => stage === 'ready' || stage === 'failed'
+      const isLoaded = (stage: SceneLoadStage) => !waitForScene || stage === 'ready' || stage === 'failed'
 
       const open = () => {
         if (opened) return
@@ -203,7 +205,7 @@ export function IntroOverlay({ enabled, loadingLabel, progressLabel, onDone }: I
         <span data-intro-word className="font-display text-[2.1rem] leading-none tracking-[-0.03em] [font-stretch:125%] md:text-[2.6rem]">
           soleira
         </span>
-        <div data-intro-meta-progress className="w-60 md:w-64">
+        <div data-intro-meta-progress className={`w-60 md:w-64 ${waitForScene ? '' : 'invisible'}`}>
           <div
             ref={progressBar}
             role="progressbar"

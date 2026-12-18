@@ -1,3 +1,4 @@
+import { pagesPt } from './pages.pt'
 import type { SiteCopy } from '../types/siteCopy.interface'
 
 export const pt: SiteCopy = {
@@ -185,4 +186,5 @@ export const pt: SiteCopy = {
     contactsNote: 'Endereço, telefone e email inventados para a demonstração.',
     disclaimer: 'Projeto conceito do portfólio de Rafael Pilartes. A Soleira não existe: a marca, as obras e os contactos são fictícios.',
   },
+  pages: pagesPt,
 }

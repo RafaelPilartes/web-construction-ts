@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PHASE_IDS } from '../constants/phases.constant'
 import { useActivePhase } from '../hooks/useActivePhase'
 import { useContentMotion } from '../hooks/useContentMotion'
@@ -13,7 +13,10 @@ import { useRevealOnce } from '../hooks/useRevealOnce'
 import { useSceneLayout } from '../hooks/useSceneLayout'
 import { useSceneScrollDriver } from '../hooks/useSceneScrollDriver'
 import { useShowcaseScroll } from '../hooks/useShowcaseScroll'
+import { useStore } from '../services/createStore'
 import { detectDeviceTier } from '../services/deviceTierService'
+import { DEFAULT_HEADER_STATE, headerStateStore } from '../services/headerStateStore'
+import { introDoneStore } from '../services/introStore'
 import { scrollToElement } from '../services/smoothScrollService'
 import { isWebGLAvailable } from '../services/webglSupportService'
 import type { PhaseViewModel } from '../types/phaseViewModel.interface'
@@ -32,8 +35,8 @@ export const useHomeViewModel = () => {
   const showcaseRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const mainRef = useRef<HTMLElement>(null)
-  const [introDone, setIntroDone] = useState(false)
-  const finishIntro = useCallback(() => setIntroDone(true), [])
+  // The opening screen lives in the site layout and plays once per full load.
+  const introDone = useStore(introDoneStore)
   useLenisScroll(animated)
   useSceneScrollDriver(phasesRef, animated)
   usePhaseTextReveal(phasesRef, animated)
@@ -45,6 +48,12 @@ export const useHomeViewModel = () => {
   useSplitReveal(mainRef, !reducedMotion, locale)
   useHeroReveal(phasesRef, introDone, animated, locale)
   useTiltCards(contentRef, !reducedMotion)
+
+  // The shared header reads the build progress from here.
+  useEffect(() => {
+    headerStateStore.set({ activePhaseIndex, showProgress: animated && inPhases, solid: !animated || !inPhases })
+  }, [activePhaseIndex, animated, inPhases])
+  useEffect(() => () => headerStateStore.set(DEFAULT_HEADER_STATE), [])
 
   const phases = useMemo<PhaseViewModel[]>(
     () => PHASE_IDS.map((id, index) => ({ id, index, number: index + 1, copy: copy.phases[id] })),
@@ -69,7 +78,6 @@ export const useHomeViewModel = () => {
     contentRef,
     mainRef,
     introDone,
-    finishIntro,
     reducedMotion,
     activePhaseIndex,
     inPhases,

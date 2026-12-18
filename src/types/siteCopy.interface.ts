@@ -1,3 +1,4 @@
+import type { PagesCopy } from './pagesCopy.interface'
 import type { FacadeFinish } from './facadeFinish.type'
 import type { PhaseId } from './phase.type'
 import type { PhaseCopy } from './phaseCopy.interface'
@@ -94,4 +95,5 @@ export interface SiteCopy {
     contactsNote: string
     disclaimer: string
   }
+  pages: PagesCopy
 }
