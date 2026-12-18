@@ -36,7 +36,7 @@ export default function ConstructionScene({ layout, tier, onReady, centered = fa
         frameloop={active ? 'always' : 'never'}
         dpr={tier === 'high' ? [1, 2] : [1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance', toneMappingExposure: 0.95 }}
-        camera={{ fov: firstStop.fov, near: 0.05, far: 900, position: firstStop.position }}
+        camera={{ fov: firstStop.fov, near: 0.1, far: 600, position: firstStop.position }}
         aria-hidden="true"
       >
         <SceneEnvironment />

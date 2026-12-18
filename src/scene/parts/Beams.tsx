@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 import type { Group } from 'three'
-import { BEAM_DEPTH, COLUMN_SIZE } from '../../constants/houseLayout.constant'
+import { BEAM_DEPTH, BEAM_END_INSET, STRUCTURE_INSET } from '../../constants/houseLayout.constant'
 import type { Footprint } from '../../types/footprint.interface'
 import { MATERIALS } from '../materials'
 import { Block } from './Block'
@@ -27,10 +27,10 @@ const WIDTH = 0.26
 
 /** Downstand beams under a slab. Each child points its local X along the beam and scales from the middle. */
 export function Beams({ ref, name, footprints, crossX = [], topY }: BeamsProps) {
-  const inset = COLUMN_SIZE / 2
+  const inset = STRUCTURE_INSET
   const spans: BeamSpan[] = footprints.flatMap((footprint, index) => {
-    const width = footprint.maxX - footprint.minX
-    const depth = footprint.maxZ - footprint.minZ
+    const width = footprint.maxX - footprint.minX - BEAM_END_INSET * 2
+    const depth = footprint.maxZ - footprint.minZ - BEAM_END_INSET * 2
     const midX = (footprint.minX + footprint.maxX) / 2
     const midZ = (footprint.minZ + footprint.maxZ) / 2
     return [

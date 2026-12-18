@@ -15,6 +15,13 @@ export const ROOF_LEVEL = UPPER_FLOOR_LEVEL + STOREY_HEIGHT
 export const PARAPET_HEIGHT = 0.55
 export const WALL_THICKNESS = 0.22
 export const COLUMN_SIZE = 0.3
+/**
+ * Distance from a volume's outer face to the centre line of its columns and edge beams. The extra 3 cm keeps the
+ * concrete just behind the render: a column face in the same plane as a wall face z-fights (flickers) on screen.
+ */
+export const STRUCTURE_INSET = COLUMN_SIZE / 2 + 0.03
+/** Edge beams stop this far short of the outer faces, so their ends sit inside the corner columns. */
+export const BEAM_END_INSET = 0.04
 export const BEAM_DEPTH = 0.3
 
 /** Outer faces of each volume. */
@@ -149,7 +156,7 @@ export const WALLS: WallDefinition[] = [
   },
 ]
 
-const COLUMN_INSET = COLUMN_SIZE / 2
+const COLUMN_INSET = STRUCTURE_INSET
 
 export const GROUND_COLUMNS: [number, number][] = [
   [GROUND_FOOTPRINT.minX + COLUMN_INSET, GROUND_FOOTPRINT.minZ + COLUMN_INSET],
