@@ -36,8 +36,10 @@ export function PhaseSection({ phase, eyebrow, phaseOf, animated, sectionRef }: 
         <span className="uppercase tracking-[0.12em]">{phase.copy.kicker}</span>
       </p>
       <Heading
+        key={phase.copy.title}
         id={headingId}
-        className={`font-display text-balance text-grafite ${
+        data-hero-split={isFirst && animated ? '' : undefined}
+        className={`font-display text-grafite ${isFirst ? '' : 'text-balance'} ${
           isFirst ? 'text-[2.15rem] leading-[1.02] md:text-[3.6rem]' : 'text-[1.8rem] leading-[1.05] md:text-[2.75rem]'
         }`}
       >

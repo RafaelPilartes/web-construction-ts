@@ -17,7 +17,7 @@ function Heading({ copy }: { copy: SiteCopy['showcase'] }) {
   return (
     <>
       <p className="mb-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-laterite md:mb-3 md:text-xs">{copy.kicker}</p>
-      <h2 id="your-home-title" className="font-display text-[1.75rem] leading-[1.02] text-grafite md:text-[3.4rem]">
+      <h2 key={copy.title} id="your-home-title" data-split="chars" className="font-display text-[1.75rem] leading-[1.02] text-grafite md:text-[3.4rem]">
         {copy.title}
       </h2>
       <p className="mt-2 max-w-[30rem] text-pretty text-[0.88rem] leading-snug text-grafite-soft md:mt-4 md:text-[1.06rem] md:leading-relaxed">{copy.intro}</p>
