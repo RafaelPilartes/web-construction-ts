@@ -19,7 +19,8 @@
     "capture:intro": "node scripts/capture-intro.mjs",
     "check:tilt": "node scripts/check-tilt.mjs",
     "photos": "node scripts/process-photos.mjs",
-    "capture:pages": "node scripts/capture-pages.mjs"
+    "capture:pages": "node scripts/capture-pages.mjs",
+    "capture:docs": "node scripts/capture-docs.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

@@ -5,6 +5,11 @@
 No third-party 3D assets. The house, furniture, trees, palms, street and neighbours are all modelled in code
 (`src/scene/parts/`) by this project.
 
+## Lighting and environment (HDRI)
+
+No HDRI file is used. Reflections come from three.js `RoomEnvironment` (MIT), generated at runtime, and the sky is
+a gradient dome drawn in code (`src/scene/SceneEnvironment.tsx`).
+
 ## Fonts
 
 | Font | Source | Licence |
@@ -82,3 +87,8 @@ coordinates are public geography. The illustration around it (hatching, compass,
 
 The service icons, process drawings, the plot cross-section and the partner logos are drawn in code for this
 project. The partner companies are fictional; none of the logos belongs to a real brand.
+
+## Licence
+
+The code and the drawings made in code are under the MIT licence ([LICENSE](LICENSE)). The photographs keep the
+Unsplash License, the fonts the SIL Open Font License 1.1, and the agent skills their own MIT licences.

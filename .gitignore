@@ -25,3 +25,16 @@ dist-ssr
 
 # Review captures (screenshots, videos)
 captures
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Vercel CLI link
+.vercel
+
+# Videos and recordings (keep the repository light)
+*.mp4
+*.mov
+*.webm
